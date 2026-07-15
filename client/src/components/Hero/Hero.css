@@ -1,0 +1,794 @@
+/*=========================================================
+                    HERO SECTION
+=========================================================*/
+
+.hero{
+
+    position:relative;
+
+    min-height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+    background:#0F172A;
+
+}
+
+/*=========================================================
+                    BACKGROUND VIDEO
+=========================================================*/
+
+.hero-video{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    z-index:0;
+
+}
+
+/*=========================================================
+                    OVERLAY
+=========================================================*/
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(7,15,35,.62),
+        rgba(7,15,35,.68)
+    );
+
+    z-index:1;
+
+}
+
+/*=========================================================
+                    CONTAINER
+=========================================================*/
+
+.hero-container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:100%;
+
+    max-width:1500px;
+
+    margin:auto;
+
+    padding:70px 60px;
+
+    display:grid;
+
+    grid-template-columns:1.35fr .75fr;
+
+    align-items:center;
+
+    gap:90px;
+
+}
+
+/*=========================================================
+                    LEFT SIDE
+=========================================================*/
+
+.hero-left{
+
+    color:#FFFFFF;
+
+    max-width:720px;
+
+}
+
+/*=========================================================
+                    TITLE
+=========================================================*/
+
+.hero-left h1{
+
+    display:flex;
+
+    flex-direction:column;
+
+    font-size:clamp(3.8rem,7vw,6.5rem);
+
+    line-height:1;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    margin-bottom:25px;
+
+    color:#FFFFFF;
+
+}
+
+.hero-left h1 span{
+
+    margin-top:14px;
+
+    color:#38BDF8;
+
+}
+
+/*=========================================================
+                    DESCRIPTION
+=========================================================*/
+
+.hero-left p{
+
+    max-width:650px;
+
+    font-size:20px;
+
+    line-height:1.9;
+
+    color:#E5E7EB;
+
+    margin-bottom:40px;
+
+}
+
+/*=========================================================
+                    BUTTON GROUP
+=========================================================*/
+
+.hero-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+/*=========================================================
+                    PRIMARY BUTTON
+=========================================================*/
+
+.primary-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:190px;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #3B82F6
+    );
+
+    color:#FFFFFF;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.35);
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-4px);
+
+    background:linear-gradient(
+        135deg,
+        #1D4ED8,
+        #2563EB
+    );
+
+    box-shadow:
+    0 20px 40px rgba(37,99,235,.40);
+
+}
+
+/*=========================================================
+                    SECONDARY BUTTON
+=========================================================*/
+
+.secondary-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:190px;
+
+    height:58px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    color:#FFFFFF;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.secondary-btn:hover{
+
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,.16);
+
+    border-color:#38BDF8;
+
+}
+
+/*=========================================================
+                    RIGHT SIDE
+=========================================================*/
+
+.hero-right{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    width:100%;
+
+}
+
+/*=========================================================
+                    ENQUIRY CARD
+=========================================================*/
+
+.inspection-card{
+
+    width:100%;
+
+    max-width:420px;
+
+    padding:30px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.20);
+
+    backdrop-filter:blur(22px);
+
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.30);
+
+    animation:fadeUp .6s ease;
+
+}
+
+/*=========================================================
+                    CARD HEADING
+=========================================================*/
+
+.inspection-card h2{
+
+    color:#FFFFFF;
+
+    text-align:center;
+
+    font-size:46px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+
+}
+
+.inspection-card p{
+
+    text-align:center;
+
+    color:rgba(255,255,255,.90);
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    margin-bottom:22px;
+
+}
+
+/*=========================================================
+                    FORM
+=========================================================*/
+
+.inspection-card form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+/*=========================================================
+                    INPUTS
+=========================================================*/
+
+.inspection-card input,
+.inspection-card select,
+.inspection-card textarea{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    color:#FFFFFF;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+/* Input */
+
+.inspection-card input,
+.inspection-card select{
+
+    height:50px;
+
+    padding:0 16px;
+
+}
+
+/* Textarea */
+
+.inspection-card textarea{
+
+    height:90px;
+
+    padding:14px 16px;
+
+    resize:none;
+
+}
+
+/* Placeholder */
+
+.inspection-card input::placeholder,
+.inspection-card textarea::placeholder{
+
+    color:rgba(255,255,255,.75);
+
+}
+
+/* Select */
+
+.inspection-card select{
+
+    appearance:none;
+
+    cursor:pointer;
+
+}
+
+/* Dropdown Options */
+
+.inspection-card option{
+
+    color:#111827;
+
+    background:#FFFFFF;
+
+}
+
+/*=========================================================
+                    INPUT FOCUS
+=========================================================*/
+
+.inspection-card input:focus,
+.inspection-card textarea:focus,
+.inspection-card select:focus{
+
+    border-color:#38BDF8;
+
+    background:rgba(255,255,255,.18);
+
+    box-shadow:
+    0 0 0 4px rgba(56,189,248,.18);
+
+}
+
+/*=========================================================
+                    ENQUIRY BUTTON
+=========================================================*/
+
+.inspection-btn{
+
+    width:100%;
+
+    height:54px;
+
+    margin-top:6px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #38BDF8
+    );
+
+    color:#FFFFFF;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 12px 28px rgba(37,99,235,.25);
+
+}
+
+.inspection-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 18px 35px rgba(37,99,235,.35);
+
+}
+
+/*=========================================================
+                    REMOVE EXTRA GAP
+=========================================================*/
+
+.inspection-card form{
+
+    margin-bottom:0;
+
+}
+
+.inspection-card>*:last-child{
+
+    margin-bottom:0;
+
+}
+/*=========================================================
+                    ANIMATIONS
+=========================================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.hero-left{
+
+    animation:fadeUp .7s ease;
+
+}
+
+.inspection-card{
+
+    animation:fadeUp .9s ease;
+
+}
+
+/*=========================================================
+                    TABLET
+=========================================================*/
+
+@media(max-width:1200px){
+
+    .hero-container{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+
+        padding:70px 35px;
+
+        text-align:center;
+
+    }
+
+    .hero-left{
+
+        max-width:100%;
+
+        margin:auto;
+
+    }
+
+    .hero-left p{
+
+        margin:auto auto 35px;
+
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+
+    }
+
+    .hero-right{
+
+        justify-content:center;
+
+    }
+
+}
+
+/*=========================================================
+                    MOBILE
+=========================================================*/
+
+@media(max-width:768px){
+
+    .hero{
+
+        min-height:auto;
+
+        padding:80px 0;
+
+    }
+
+    .hero-container{
+
+        padding:40px 20px;
+
+        gap:40px;
+
+    }
+
+    .hero-left h1{
+
+        font-size:clamp(2.4rem,8vw,3.6rem);
+
+    }
+
+    .hero-left p{
+
+        font-size:16px;
+
+        line-height:1.7;
+
+    }
+
+    .primary-btn,
+    .secondary-btn{
+
+        width:100%;
+
+        max-width:280px;
+
+        height:52px;
+
+        font-size:15px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .inspection-card{
+
+        max-width:100%;
+
+        padding:22px;
+
+        border-radius:18px;
+
+    }
+
+    .inspection-card h2{
+
+        font-size:30px;
+
+    }
+
+    .inspection-card p{
+
+        font-size:14px;
+
+    }
+
+    .inspection-card input,
+    .inspection-card select{
+
+        height:46px;
+
+        font-size:14px;
+
+    }
+
+    .inspection-card textarea{
+
+        height:80px;
+
+        font-size:14px;
+
+    }
+
+    .inspection-btn{
+
+        height:50px;
+
+        font-size:15px;
+
+    }
+
+}
+
+/*=========================================================
+                    SMALL MOBILE
+=========================================================*/
+
+@media(max-width:480px){
+
+    .hero-container{
+
+        padding:30px 16px;
+
+    }
+
+    .hero-left h1{
+
+        font-size:2.2rem;
+
+    }
+
+    .hero-left p{
+
+        font-size:15px;
+
+    }
+
+    .inspection-card{
+
+        padding:18px;
+
+    }
+
+    .inspection-card h2{
+
+        font-size:26px;
+
+    }
+
+}
+
+/*=========================================================
+                    SMOOTH EFFECTS
+=========================================================*/
+
+.hero-left,
+.primary-btn,
+.secondary-btn,
+.inspection-card,
+.inspection-btn{
+
+    transition:all .3s ease;
+
+}
+
+/*=========================================================
+                    SELECTION
+=========================================================*/
+
+::selection{
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+}
+
+/*=========================================================
+                    SCROLLBAR
+=========================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563EB;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F1F5F9;
+
+}

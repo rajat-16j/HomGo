@@ -1,0 +1,685 @@
+/*==================================================
+            PAINTING CARD
+==================================================*/
+
+.painting-card{
+
+    background:#FFFFFF;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+    0 12px 40px rgba(15,23,42,.08);
+
+    transition:.35s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+}
+
+.painting-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 25px 60px rgba(15,23,42,.15);
+
+}
+
+/*==================================================
+            IMAGE
+==================================================*/
+
+.painting-image{
+
+    position:relative;
+
+    width:100%;
+
+    height:260px;
+
+    overflow:hidden;
+
+    background:#F8FAFC;
+
+}
+
+.painting-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.painting-card:hover .painting-image img{
+
+    transform:scale(1.08);
+
+}
+
+/*==================================================
+            SERVICE TAG
+==================================================*/
+
+.service-tag{
+
+    position:absolute;
+
+    top:18px;
+
+    left:18px;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #3B82F6
+    );
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+}
+
+/*==================================================
+            CONTENT
+==================================================*/
+
+.painting-content{
+
+    padding:30px;
+
+    flex:1;
+
+}
+
+.painting-content h2{
+
+    font-size:36px;
+
+    color:#111827;
+
+    margin-bottom:18px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+.service-description{
+
+    color:#6B7280;
+
+    line-height:1.8;
+
+    font-size:16px;
+
+    margin-bottom:25px;
+
+}
+
+/*==================================================
+            FEATURES
+==================================================*/
+
+.service-features{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.feature-item{
+
+    background:#F8FAFC;
+
+    border:1px solid #E5E7EB;
+
+    color:#374151;
+
+    padding:10px 16px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.feature-item:hover{
+
+    background:#2563EB;
+
+    color:white;
+
+    border-color:#2563EB;
+
+}
+/*==================================================
+            FOOTER
+==================================================*/
+
+.painting-footer{
+
+    padding:30px;
+
+    border-top:1px solid #E5E7EB;
+
+    background:#FAFBFC;
+
+}
+
+/*==================================================
+            PRICE BOX
+==================================================*/
+
+.price-box{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.price-box span{
+
+    display:block;
+
+    font-size:18px;
+
+    color:#6B7280;
+
+    margin-bottom:12px;
+
+    font-weight:500;
+
+}
+
+.price-box h2{
+
+    font-size:44px;
+
+    font-weight:700;
+
+    color:#111827 !important;
+
+    margin:0;
+
+    line-height:1.1;
+
+}
+
+.price-box h2 small{
+
+    font-size:18px;
+
+    color:#64748B !important;
+
+    font-weight:500;
+
+    margin-left:4px;
+
+}
+
+/*==================================================
+            WARRANTY SECTION
+==================================================*/
+
+.service-info{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:28px;
+
+}
+
+.service-info div{
+
+    background:#FFFFFF;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.service-info div:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 30px rgba(37,99,235,.10);
+
+}
+
+.info-title{
+
+    display:block;
+
+    color:#64748B;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.service-info strong{
+
+    color:#111827;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+/*==================================================
+            BUTTONS
+==================================================*/
+
+.card-buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+/* Estimate Button */
+
+.calculator-btn{
+
+    width:100%;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#EFF6FF;
+
+    color:#2563EB;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.calculator-btn:hover{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+/* Book Button */
+
+.inspection-btn{
+
+    width:100%;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #38BDF8
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 10px 25px rgba(37,99,235,.20);
+
+}
+
+.inspection-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 18px 35px rgba(37,99,235,.30);
+
+}
+
+.inspection-btn:active{
+
+    transform:scale(.98);
+
+}
+/*==================================================
+            RESPONSIVE
+==================================================*/
+
+@media (max-width:991px){
+
+    .painting-image{
+
+        height:230px;
+
+    }
+
+    .painting-content{
+
+        padding:24px;
+
+    }
+
+    .painting-content h2{
+
+        font-size:30px;
+
+    }
+
+    .service-description{
+
+        font-size:15px;
+
+    }
+
+    .painting-footer{
+
+        padding:24px;
+
+    }
+
+    .price-box h2{
+
+        font-size:38px;
+
+    }
+
+    .service-info{
+
+        gap:15px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .painting-card{
+
+        border-radius:18px;
+
+    }
+
+    .painting-image{
+
+        height:210px;
+
+    }
+
+    .painting-content{
+
+        padding:20px;
+
+    }
+
+    .painting-content h2{
+
+        font-size:26px;
+
+    }
+
+    .service-features{
+
+        flex-direction:column;
+
+    }
+
+    .feature-item{
+
+        width:100%;
+
+        justify-content:center;
+
+        text-align:center;
+
+    }
+
+    .painting-footer{
+
+        padding:20px;
+
+    }
+
+    .price-box h2{
+
+        font-size:34px;
+
+    }
+
+    .price-box h2 small{
+
+        font-size:16px;
+
+    }
+
+    .service-info{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .service-info strong{
+
+        font-size:20px;
+
+    }
+
+    .calculator-btn,
+
+    .inspection-btn{
+
+        height:52px;
+
+        font-size:15px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .painting-image{
+
+        height:190px;
+
+    }
+
+    .service-tag{
+
+        top:12px;
+
+        left:12px;
+
+        padding:6px 14px;
+
+        font-size:12px;
+
+    }
+
+    .painting-content{
+
+        padding:18px;
+
+    }
+
+    .painting-content h2{
+
+        font-size:22px;
+
+    }
+
+    .service-description{
+
+        font-size:14px;
+
+    }
+
+    .price-box span{
+
+        font-size:15px;
+
+    }
+
+    .price-box h2{
+
+        font-size:30px;
+
+    }
+
+    .price-box h2 small{
+
+        font-size:14px;
+
+    }
+
+}
+
+/*==================================================
+            ANIMATIONS
+==================================================*/
+
+.painting-card{
+
+    animation:cardFade .45s ease;
+
+}
+
+@keyframes cardFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================================
+            SCROLL SMOOTH
+==================================================*/
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+/*==================================================
+            SELECTION
+==================================================*/
+
+::selection{
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+}
+
+/*==================================================
+            FOCUS
+==================================================*/
+
+button:focus,
+
+input:focus,
+
+select:focus{
+
+    outline:none;
+
+}
+
+/*==================================================
+            TRANSITIONS
+==================================================*/
+
+.painting-card,
+
+.painting-image img,
+
+.feature-item,
+
+.calculator-btn,
+
+.inspection-btn,
+
+.service-info div{
+
+    transition:all .3s ease;
+
+}

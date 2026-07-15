@@ -1,0 +1,416 @@
+/* ==========================================
+   BOOKING STEP ONE
+========================================== */
+
+.stepOne{
+    width:100%;
+    min-height:100vh;
+    padding:60px 20px;
+    background:#f8fafc;
+}
+
+.bookingContainer{
+    max-width:1200px;
+    margin:auto;
+    background:#ffffff;
+    border-radius:28px;
+    padding:50px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 20px 60px rgba(15,23,42,.08);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.bookingContainer h1{
+    font-size:42px;
+    font-weight:700;
+    color:#111827;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.bookingContainer>p{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+    color:#6b7280;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* ==========================================
+   RATING
+========================================== */
+
+.ratingBox{
+    margin:35px auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.ratingBox div{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#eff6ff;
+    padding:12px 20px;
+    border-radius:50px;
+    color:#2563eb;
+    font-weight:600;
+}
+
+.star{
+    color:#fbbf24;
+    font-size:18px;
+}
+
+/* ==========================================
+   PROGRESS
+========================================== */
+
+.progressSection{
+    margin:40px 0;
+}
+
+.progressTop{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    color:#374151;
+    font-weight:600;
+}
+
+.progressBar{
+    width:100%;
+    height:10px;
+    background:#e5e7eb;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progressFill{
+    width:20%;
+    height:100%;
+    background:linear-gradient(90deg,#2563eb,#38bdf8);
+    border-radius:50px;
+}
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.bookingContainer h2{
+    margin-top:45px;
+    margin-bottom:22px;
+    font-size:28px;
+    font-weight:700;
+    color:#111827;
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.cardGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.selectCard{
+    position:relative;
+    background:#ffffff;
+    border:2px solid #e5e7eb;
+    border-radius:20px;
+    padding:30px;
+    cursor:pointer;
+    transition:.35s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+.selectCard:hover{
+    transform:translateY(-8px);
+    border-color:#2563eb;
+    box-shadow:0 20px 40px rgba(37,99,235,.15);
+}
+
+.selectCard .icon{
+    font-size:42px;
+    color:#2563eb;
+}
+
+.selectCard h3{
+    font-size:18px;
+    font-weight:600;
+    color:#111827;
+    text-align:center;
+}
+
+/* ==========================================
+   ACTIVE CARD
+========================================== */
+
+.selectCard.active{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    border-color:#2563eb;
+    box-shadow:0 20px 45px rgba(37,99,235,.35);
+}
+
+.selectCard.active .icon,
+.selectCard.active h3{
+    color:#ffffff;
+}
+
+.tick{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#ffffff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#2563eb;
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+/* ==========================================
+   BHK GRID
+========================================== */
+
+.bhkGrid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:18px;
+    margin-top:10px;
+}
+
+.bhkBtn{
+    height:60px;
+    border:2px solid #d1d5db;
+    background:#ffffff;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:600;
+    color:#111827;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+.bhkBtn:hover{
+    border-color:#2563eb;
+    color:#2563eb;
+    transform:translateY(-3px);
+}
+
+.activeBhk{
+    background:#2563eb;
+    color:#ffffff;
+    border-color:#2563eb;
+    box-shadow:0 12px 28px rgba(37,99,235,.3);
+}
+
+/* ==========================================
+   PROPERTY STATUS
+========================================== */
+
+.statusBox{
+    display:flex;
+    gap:35px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.statusBox label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    font-size:17px;
+    color:#374151;
+    font-weight:500;
+}
+
+.statusBox input{
+    width:20px;
+    height:20px;
+    accent-color:#2563eb;
+}
+
+/* ==========================================
+   CONTINUE BUTTON
+========================================== */
+
+.continueBtn{
+    width:100%;
+    height:62px;
+    margin-top:50px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+    color:#ffffff;
+    font-size:18px;
+    font-weight:700;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition:all .3s ease;
+}
+
+.continueBtn:hover:not(:disabled){
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(37,99,235,.35);
+}
+
+.continueBtn:disabled{
+    background:#cbd5e1;
+    cursor:not-allowed;
+    box-shadow:none;
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.bookingContainer{
+    animation:fadeUp .5s ease;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media(max-width:992px){
+
+    .bookingContainer{
+        padding:35px;
+    }
+
+    .cardGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .bhkGrid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .bookingContainer h1{
+        font-size:34px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:768px){
+
+    .stepOne{
+        padding:25px 15px;
+    }
+
+    .bookingContainer{
+        padding:22px;
+        border-radius:20px;
+    }
+
+    .bookingContainer h1{
+        font-size:28px;
+    }
+
+    .bookingContainer>p{
+        font-size:15px;
+    }
+
+    .ratingBox{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    .ratingBox div{
+        width:100%;
+        justify-content:center;
+    }
+
+    .cardGrid{
+        grid-template-columns:1fr;
+    }
+
+    .bhkGrid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .statusBox{
+        flex-direction:column;
+        gap:16px;
+    }
+
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media(max-width:480px){
+
+    .bookingContainer{
+        padding:18px;
+    }
+
+    .bookingContainer h1{
+        font-size:24px;
+    }
+
+    .bookingContainer h2{
+        font-size:22px;
+    }
+
+    .selectCard{
+        padding:24px;
+    }
+
+    .selectCard .icon{
+        font-size:34px;
+    }
+
+    .selectCard h3{
+        font-size:16px;
+    }
+
+    .bhkBtn{
+        height:52px;
+        font-size:15px;
+    }
+
+}
