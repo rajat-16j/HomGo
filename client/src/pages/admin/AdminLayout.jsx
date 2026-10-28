@@ -1,5 +1,5 @@
 
-import "./AdminLayout.css";
+import "./Adminlayout.css";
 
 import { Outlet, useNavigate } from "react-router-dom";
 import { useState, useCallback } from "react";
