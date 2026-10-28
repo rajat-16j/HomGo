@@ -35,7 +35,7 @@ body{
 
     position:relative;
 
-    background:url("/images/login-bg.jpg") center center/cover no-repeat;
+    background: linear-gradient(135deg, #101827, #263b50);
 
     display:flex;
 
