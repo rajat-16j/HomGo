@@ -1,0 +1,507 @@
+
+.customer-inspections-page {
+  min-height: 70vh;
+  padding: 48px 20px 72px;
+  background: #f7f8fa;
+  color: #202733;
+}
+
+.inspections-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.inspections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.inspections-eyebrow {
+  color: #b66b37;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.inspections-header h1 {
+  margin: 9px 0;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -1.2px;
+}
+
+.inspections-header p,
+.inspections-list-heading p {
+  margin: 0;
+  color: #78818e;
+  line-height: 1.7;
+}
+
+.inspections-book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 13px 18px;
+  border: 1px solid #202733;
+  border-radius: 8px;
+  background: #202733;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.inspections-book-button:hover {
+  background: #394454;
+  transform: translateY(-1px);
+}
+
+.inspections-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.inspections-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.summary-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  font-size: 22px;
+}
+
+.upcoming-icon {
+  background: #fff2df;
+  color: #b66b37;
+}
+
+.past-icon {
+  background: #e7f7ef;
+  color: #24835b;
+}
+
+.all-icon {
+  background: #edf1ff;
+  color: #5369b5;
+}
+
+.inspections-summary-card div {
+  display: grid;
+  gap: 5px;
+}
+
+.inspections-summary-card span:not(.summary-icon) {
+  color: #78818e;
+  font-size: 12px;
+}
+
+.inspections-summary-card strong {
+  font-size: 25px;
+}
+
+.inspections-list-section {
+  padding: 26px;
+  border: 1px solid #e9ebef;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.inspections-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+
+.inspections-list-heading h2 {
+  margin: 0 0 7px;
+  font-size: 20px;
+}
+
+.inspections-list-heading p {
+  font-size: 13px;
+}
+
+.inspections-search {
+  width: min(270px, 100%);
+  padding: 12px 14px;
+  border: 1px solid #e1e5ea;
+  border-radius: 8px;
+  outline: none;
+  background: #fbfcfd;
+  color: #202733;
+  font-size: 13px;
+}
+
+.inspections-search:focus {
+  border-color: #b66b37;
+  box-shadow: 0 0 0 3px #b66b3718;
+}
+
+.inspection-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #eceef2;
+}
+
+.inspection-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #737d8b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inspection-tabs button.active {
+  border-bottom-color: #b66b37;
+  color: #202733;
+}
+
+.inspection-tabs button span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #f0f2f5;
+  font-size: 11px;
+}
+
+.inspection-cards {
+  display: grid;
+  gap: 17px;
+}
+
+.inspection-card {
+  padding: 23px;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inspection-card:hover {
+  border-color: #d8dce2;
+  box-shadow: 0 7px 24px #20273308;
+}
+
+.inspection-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.inspection-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.inspection-type.upcoming {
+  color: #a65f2d;
+}
+
+.inspection-type.past {
+  color: #24835b;
+}
+
+.inspection-type-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.inspection-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.inspection-booking-id {
+  margin: 0;
+  color: #87909c;
+  font-size: 12px;
+}
+
+.inspection-status {
+  flex-shrink: 0;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #f0f2f5;
+  color: #5d6673;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.inspection-status.pending,
+.inspection-status.confirmed {
+  background: #fff3df;
+  color: #a76815;
+}
+
+.inspection-status.assigned {
+  background: #e9efff;
+  color: #4c63b0;
+}
+
+.inspection-status.completed {
+  background: #e5f7ed;
+  color: #24784e;
+}
+
+.inspection-status.cancelled {
+  background: #ffebeb;
+  color: #b84444;
+}
+
+.inspection-schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+  padding: 17px;
+  border-radius: 9px;
+  background: #f8f9fb;
+}
+
+.inspection-schedule-item,
+.inspection-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.inspection-detail-icon {
+  color: #b66b37;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.inspection-schedule-item div,
+.inspection-address div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inspection-detail-label {
+  color: #87909c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.inspection-schedule-item strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.inspection-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.inspection-info > div {
+  min-width: 100px;
+}
+
+.inspection-info p,
+.inspection-address p,
+.inspection-notes p {
+  margin: 7px 0 0;
+  color: #404956;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.inspection-address {
+  padding-top: 17px;
+  border-top: 1px solid #eceef2;
+}
+
+.inspection-notes {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 8px;
+  background: #faf7f3;
+}
+
+.inspection-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eceef2;
+}
+
+.inspection-card-footer > span {
+  color: #87909c;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.inspection-card-footer a {
+  flex-shrink: 0;
+  color: #a65f2d;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.inspection-card-footer a:hover {
+  text-decoration: underline;
+}
+
+.inspections-message {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.inspections-message h3 {
+  margin: 15px 0 8px;
+  font-size: 18px;
+}
+
+.inspections-message p {
+  max-width: 440px;
+  margin: 0 0 16px;
+  color: #78818e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inspections-message.error h3 {
+  color: #b84444;
+}
+
+.inspections-message.error button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: #202733;
+  color: white;
+  cursor: pointer;
+}
+
+.inspections-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #f3f4f6;
+  color: #8a93a0;
+  font-size: 28px;
+}
+
+.inspections-loader {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e7e9ed;
+  border-top-color: #b66b37;
+  border-radius: 50%;
+  animation: inspections-spin 0.8s linear infinite;
+}
+
+@keyframes inspections-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .customer-inspections-page {
+    padding: 30px 14px 48px;
+  }
+
+  .inspections-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inspections-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .inspections-summary-card {
+    padding: 16px;
+  }
+
+  .inspections-list-section {
+    padding: 17px 13px;
+  }
+
+  .inspections-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inspections-search {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .inspection-card {
+    padding: 16px;
+  }
+
+  .inspection-card-top {
+    flex-direction: column;
+  }
+
+  .inspection-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .inspection-info {
+    gap: 18px;
+  }
+
+  .inspection-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

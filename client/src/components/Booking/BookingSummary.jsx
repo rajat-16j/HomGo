@@ -1,6 +1,7 @@
 import "./BookingSummary.css";
 import BookingStepper from "./BookingStepper";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 import {
   FaEdit,
@@ -16,21 +17,103 @@ function BookingSummary({
 
   const navigate = useNavigate();
 
-  const handleBooking = () => {
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
-    const bookingId =
-      "HMG" +
-      new Date().getFullYear() +
-      Math.floor(Math.random() * 100000);
+  const handleBooking = async () => {
 
-    navigate("/booking-success", {
-      state: {
-        ...bookingData,
-        bookingId,
-      },
-    });
+    try {
 
+      // ==========================================
+      // GET CUSTOMER TOKEN
+      // ==========================================
+
+      const customerToken =
+        localStorage.getItem("customerToken") ||
+        sessionStorage.getItem("customerToken");
+
+
+      // ==========================================
+      // REQUEST HEADERS
+      // ==========================================
+
+      const headers = {
+        "Content-Type": "application/json",
+      };
+
+      // Add customer JWT when available
+      if (customerToken) {
+        headers.Authorization =
+          `Bearer ${customerToken}`;
+      }
+
+
+      // ==========================================
+      // CREATE BOOKING
+      // ==========================================
+
+      const response = await fetch(
+        "http://localhost:5000/api/bookings",
+        {
+          method: "POST",
+
+          headers,
+
+          body: JSON.stringify(bookingData),
+        }
+      );
+
+
+      const data = await response.json();
+
+
+      // ==========================================
+      // HANDLE ERROR
+      // ==========================================
+
+      if (!response.ok) {
+
+        alert(
+          data.message ||
+          "Failed to create booking"
+        );
+
+        return;
+      }
+
+
+      // ==========================================
+      // SUCCESS
+      // ==========================================
+
+      console.log(
+        "Booking created successfully:",
+        data
+      );
+
+
+      navigate("/booking-success", {
+        state: {
+          ...bookingData,
+
+          bookingId:
+            data.booking.bookingId,
+        },
+      });
+
+
+    } catch (error) {
+
+      console.error(
+        "Booking error:",
+        error
+      );
+
+      alert(
+        "Unable to connect to server. Please try again."
+      );
+    }
   };
+
 
   return (
 
@@ -38,13 +121,14 @@ function BookingSummary({
 
       <div className="reviewContainer">
 
-        <BookingStepper step={5} />
+        <BookingStepper step={2} />
 
         <h1>Review Your Booking</h1>
 
         <p>
           Please verify all details before confirming your booking.
         </p>
+
 
         {/* PROPERTY DETAILS */}
 
@@ -73,26 +157,14 @@ function BookingSummary({
                 <td>{bookingData.service}</td>
               </tr>
 
-              <tr>
-                <td>Property Type</td>
-                <td>{bookingData.property}</td>
-              </tr>
-
-              <tr>
-                <td>BHK</td>
-                <td>{bookingData.bhk}</td>
-              </tr>
-
-              <tr>
-                <td>Property Status</td>
-                <td>{bookingData.status}</td>
-              </tr>
+          
 
             </tbody>
 
           </table>
 
         </div>
+
 
         {/* CONTACT DETAILS */}
 
@@ -104,7 +176,7 @@ function BookingSummary({
 
             <button
               className="editBtn"
-              onClick={() => goToStep(2)}
+              onClick={() => goToStep(1)}
             >
               <FaEdit />
               Edit
@@ -133,9 +205,11 @@ function BookingSummary({
 
               <tr>
                 <td>Alternate Number</td>
+
                 <td>
                   {bookingData.alternatePhone || "-"}
                 </td>
+
               </tr>
 
             </tbody>
@@ -143,7 +217,9 @@ function BookingSummary({
           </table>
 
         </div>
-                {/* ADDRESS */}
+
+
+        {/* ADDRESS */}
 
         <div className="reviewSection">
 
@@ -153,7 +229,7 @@ function BookingSummary({
 
             <button
               className="editBtn"
-              onClick={() => goToStep(3)}
+              onClick={() => goToStep(1)}
             >
               <FaEdit />
               Edit
@@ -177,17 +253,29 @@ function BookingSummary({
 
               <tr>
                 <td>Landmark</td>
-                <td>{bookingData.landmark || "-"}</td>
+
+                <td>
+                  {bookingData.landmark || "-"}
+                </td>
+
               </tr>
 
               <tr>
                 <td>City</td>
-                <td>{bookingData.city || "-"}</td>
+
+                <td>
+                  {bookingData.city || "-"}
+                </td>
+
               </tr>
 
               <tr>
                 <td>State</td>
-                <td>{bookingData.state || "-"}</td>
+
+                <td>
+                  {bookingData.state || "-"}
+                </td>
+
               </tr>
 
               <tr>
@@ -201,6 +289,7 @@ function BookingSummary({
 
         </div>
 
+
         {/* SCHEDULE */}
 
         <div className="reviewSection">
@@ -211,7 +300,7 @@ function BookingSummary({
 
             <button
               className="editBtn"
-              onClick={() => goToStep(4)}
+              onClick={() => goToStep(1)}
             >
               <FaEdit />
               Edit
@@ -235,7 +324,11 @@ function BookingSummary({
 
               <tr>
                 <td>Additional Notes</td>
-                <td>{bookingData.notes || "-"}</td>
+
+                <td>
+                  {bookingData.notes || "-"}
+                </td>
+
               </tr>
 
             </tbody>
@@ -244,13 +337,16 @@ function BookingSummary({
 
         </div>
 
+
         {/* BOOKING INFO */}
 
         <div className="bookingInfo">
 
           <div className="bookingItem">
 
-            <span>Inspection Charge</span>
+            <span>
+              Inspection Charge
+            </span>
 
             <strong className="freeText">
               FREE
@@ -258,17 +354,22 @@ function BookingSummary({
 
           </div>
 
+
           <div className="bookingItem">
 
-            <span>Expected Visit</span>
+            <span>
+              Expected Visit
+            </span>
 
             <strong>
-              {bookingData.date || "--"} | {bookingData.time || "--"}
+              {bookingData.date || "--"} |{" "}
+              {bookingData.time || "--"}
             </strong>
 
           </div>
 
         </div>
+
 
         {/* FREE INSPECTION */}
 
@@ -278,7 +379,9 @@ function BookingSummary({
 
           <div>
 
-            <h3>Free Home Inspection</h3>
+            <h3>
+              Free Home Inspection
+            </h3>
 
             <p>
               Our certified expert will visit your property,
@@ -290,13 +393,20 @@ function BookingSummary({
 
         </div>
 
+
         {/* TERMS */}
 
         <div className="termsBox">
 
           <label>
 
-            <input type="checkbox" required />
+            <input
+              type="checkbox"
+              checked={termsAccepted}
+              onChange={(e) =>
+                setTermsAccepted(e.target.checked)
+              }
+            />
 
             I confirm that all the information provided above is
             correct and I agree to the Terms & Conditions.
@@ -304,6 +414,7 @@ function BookingSummary({
           </label>
 
         </div>
+
 
         {/* BUTTONS */}
 
@@ -318,10 +429,12 @@ function BookingSummary({
             Back
           </button>
 
+
           <button
             type="button"
             className="confirmBtn"
             onClick={handleBooking}
+            disabled={!termsAccepted}
           >
             Confirm Booking
           </button>

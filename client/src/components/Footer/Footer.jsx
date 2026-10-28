@@ -32,7 +32,7 @@ function Footer() {
 
           <p className="footer-description">
 
-            HomGo is India's trusted home painting platform,
+            HomGo is a trusted home painting platform,
             providing premium Interior Painting, Exterior Painting,
             Texture Design and Waterproofing services with verified
             professionals, transparent pricing and guaranteed quality.
@@ -151,7 +151,7 @@ function Footer() {
 
             <p>
               <FaEnvelope className="footer-icon" />
-              homgo@gmail.com
+              homgo.help@gmail.com
             </p>
 
             <p>
@@ -173,33 +173,7 @@ function Footer() {
 
       </div>
 
-      {/* NEWSLETTER */}
 
-      <div className="footer-newsletter">
-
-        <h3>Subscribe to Our Newsletter</h3>
-
-        <p>
-
-          Get the latest offers, painting tips and exclusive discounts
-          directly in your inbox.
-
-        </p>
-
-        <div className="newsletter-box">
-
-          <input
-            type="email"
-            placeholder="Enter your email address"
-          />
-
-          <button>
-            Subscribe
-          </button>
-
-        </div>
-
-      </div>
 
       {/* FOOTER BOTTOM */}
 
@@ -211,11 +185,6 @@ function Footer() {
 
         </div>
 
-        <div className="footer-bottom-center">
-
-          Made with ❤️ in India
-
-        </div>
 
         <div className="footer-bottom-right">
 

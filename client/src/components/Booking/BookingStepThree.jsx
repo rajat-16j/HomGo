@@ -7,451 +7,389 @@ import {
   FaMapMarkerAlt,
   FaLocationArrow,
   FaMapPin,
+  FaRulerCombined,
   FaArrowLeft,
   FaArrowRight
 } from "react-icons/fa";
 
 function BookingStepThree({
-
   bookingData,
   setBookingData,
   nextStep,
   prevStep
-
 }) {
 
-  const [errors,setErrors]=useState({});
+  const [errors, setErrors] = useState({});
 
-  const validateField=(name,value)=>{
+  const validateField = (name, value) => {
 
-    let error="";
+    let error = "";
 
-    switch(name){
+    switch (name) {
 
       case "house":
 
-        if(!value.trim()){
-
-          error="House / Flat number is required";
-
+        if (!value.trim()) {
+          error = "House / Flat number is required";
         }
 
-      break;
+        break;
 
       case "area":
 
-        if(!value.trim()){
-
-          error="Area / Locality is required";
-
+        if (!value.trim()) {
+          error = "Area / Locality is required";
         }
 
-      break;
+        break;
+
+      case "propertyArea":
+
+        if (!value || Number(value) <= 0) {
+          error = "Enter a valid property area";
+        }
+
+        break;
 
       case "pincode":
 
-        if(!/^[0-9]{6}$/.test(value)){
-
-          error="Enter a valid 6 digit pincode";
-
+        if (!/^[0-9]{6}$/.test(value)) {
+          error = "Enter a valid 6 digit pincode";
         }
 
-      break;
+        break;
 
       default:
-
-      break;
-
+        break;
     }
 
-    setErrors((prev)=>({
-
+    setErrors((prev) => ({
       ...prev,
-
-      [name]:error
-
+      [name]: error
     }));
-
   };
 
-  const handleChange=(e)=>{
 
-    let {name,value}=e.target;
+  const handleChange = (e) => {
 
-    if(name==="pincode"){
+    let { name, value } = e.target;
 
-      value=value.replace(/\D/g,"").slice(0,6);
+    if (name === "pincode") {
 
+      value = value
+        .replace(/\D/g, "")
+        .slice(0, 6);
+    }
+
+    if (name === "propertyArea") {
+
+      value = value
+        .replace(/\D/g, "");
     }
 
     setBookingData({
-
       ...bookingData,
-
-      [name]:value
-
+      [name]: value
     });
 
-    validateField(name,value);
-
+    validateField(name, value);
   };
 
-  const isValid=
 
-  bookingData.house.trim()!=="" &&
+  const isValid =
+    bookingData.house.trim() !== "" &&
+    bookingData.area.trim() !== "" &&
+    bookingData.propertyArea &&
+    Number(bookingData.propertyArea) > 0 &&
+    /^[0-9]{6}$/.test(bookingData.pincode);
 
-  bookingData.area.trim()!=="" &&
 
-  /^[0-9]{6}$/.test(bookingData.pincode);
+  return (
 
-  return(
+    <div className="stepThree">
 
-<div className="stepThree">
+      <div className="addressContainer">
 
-<div className="addressContainer">
+        <BookingStepper step={3} />
 
-    <BookingStepper step={3} />
+        <h1>
+          Property Address
+        </h1>
 
-<h1>
+        <p>
+          Tell us where our expert should visit.
+        </p>
 
-Property Address
 
-</h1>
+        <div className="addressGrid">
 
-<p>
 
-Tell us where our expert should visit.
+          {/* HOUSE / FLAT */}
 
-</p>
+          <div className="inputGroup">
 
-<div className="addressGrid">
+            <label>
+              House / Flat Number
+            </label>
 
-<div className="inputGroup">
+            <div
+              className={`inputBox ${
+                errors.house
+                  ? "errorBorder"
+                  : bookingData.house
+                    ? "successBorder"
+                    : ""
+              }`}
+            >
 
-<label>
+              <FaHome className="inputIcon" />
 
-House / Flat Number
+              <input
+                type="text"
+                name="house"
+                placeholder="House / Flat Number"
+                value={bookingData.house}
+                onChange={handleChange}
+              />
 
-</label>
+            </div>
 
-<div className={`inputBox ${
+            {errors.house && (
+              <small className="error">
+                {errors.house}
+              </small>
+            )}
 
-errors.house
+          </div>
 
-?
 
-"errorBorder"
+          {/* LOCALITY */}
 
-:
+          <div className="inputGroup">
 
-bookingData.house
+            <label>
+              Area / Locality
+            </label>
 
-?
+            <div
+              className={`inputBox ${
+                errors.area
+                  ? "errorBorder"
+                  : bookingData.area
+                    ? "successBorder"
+                    : ""
+              }`}
+            >
 
-"successBorder"
+              <FaMapMarkerAlt className="inputIcon" />
 
-:
+              <input
+                type="text"
+                name="area"
+                placeholder="Area / Locality"
+                value={bookingData.area}
+                onChange={handleChange}
+              />
 
-""
+            </div>
 
-}`}>
+            {errors.area && (
+              <small className="error">
+                {errors.area}
+              </small>
+            )}
 
-<FaHome className="inputIcon"/>
+          </div>
 
-<input
 
-type="text"
+          {/* PROPERTY AREA */}
 
-name="house"
+          <div className="inputGroup">
 
-placeholder="House / Flat Number"
+            <label>
+              Property Area (sq.ft)
+            </label>
 
-value={bookingData.house}
+            <div
+              className={`inputBox ${
+                errors.propertyArea
+                  ? "errorBorder"
+                  : bookingData.propertyArea
+                    ? "successBorder"
+                    : ""
+              }`}
+            >
 
-onChange={handleChange}
+              <FaRulerCombined className="inputIcon" />
 
-/>
+              <input
+                type="text"
+                name="propertyArea"
+                placeholder="Enter area in sq.ft"
+                value={bookingData.propertyArea || ""}
+                onChange={handleChange}
+              />
 
-</div>
+            </div>
 
-{
+            {errors.propertyArea && (
+              <small className="error">
+                {errors.propertyArea}
+              </small>
+            )}
 
-errors.house &&
+          </div>
 
-<small className="error">
 
-{errors.house}
+          {/* LANDMARK */}
 
-</small>
+          <div className="inputGroup">
 
-}
+            <label>
+              Landmark (Optional)
+            </label>
 
-</div>
+            <div className="inputBox">
 
-<div className="inputGroup">
+              <FaLocationArrow className="inputIcon" />
 
-<label>
+              <input
+                type="text"
+                name="landmark"
+                placeholder="Nearby Landmark"
+                value={bookingData.landmark}
+                onChange={handleChange}
+              />
 
-Area / Locality
+            </div>
 
-</label>
+          </div>
 
-<div className={`inputBox ${
 
-errors.area
+          {/* PINCODE */}
 
-?
+          <div className="inputGroup">
 
-"errorBorder"
+            <label>
+              Pincode
+            </label>
 
-:
+            <div
+              className={`inputBox ${
+                errors.pincode
+                  ? "errorBorder"
+                  : bookingData.pincode
+                    ? "successBorder"
+                    : ""
+              }`}
+            >
 
-bookingData.area
+              <FaMapPin className="inputIcon" />
 
-?
+              <input
+                type="text"
+                name="pincode"
+                placeholder="6 Digit Pincode"
+                maxLength={6}
+                value={bookingData.pincode}
+                onChange={handleChange}
+              />
 
-"successBorder"
+            </div>
 
-:
+            {errors.pincode && (
+              <small className="error">
+                {errors.pincode}
+              </small>
+            )}
 
-""
+          </div>
 
-}`}>
 
-<FaMapMarkerAlt className="inputIcon"/>
+          {/* CITY */}
 
-<input
+          <div className="inputGroup">
 
-type="text"
+            <label>
+              City
+            </label>
 
-name="area"
+            <div className="inputBox disabledInput">
 
-placeholder="Area / Locality"
+              <FaMapMarkerAlt className="inputIcon" />
 
-value={bookingData.area}
+              <input
+                type="text"
+                name="city"
+                placeholder="Will be auto-filled"
+                value={bookingData.city}
+                disabled
+                readOnly
+              />
 
-onChange={handleChange}
+            </div>
 
-/>
+          </div>
 
-</div>
 
-{
+          {/* STATE */}
 
-errors.area &&
+          <div className="inputGroup">
 
-<small className="error">
+            <label>
+              State
+            </label>
 
-{errors.area}
+            <div className="inputBox disabledInput">
 
-</small>
+              <FaMapMarkerAlt className="inputIcon" />
 
-}
+              <input
+                type="text"
+                name="state"
+                placeholder="Will be auto-filled"
+                value={bookingData.state}
+                disabled
+                readOnly
+              />
 
-</div>
-<div className="inputGroup">
+            </div>
 
-<label>
+          </div>
 
-Landmark (Optional)
+        </div>
 
-</label>
 
-<div className="inputBox">
+        {/* BUTTONS */}
 
-<FaLocationArrow className="inputIcon"/>
+        <div className="buttonGroup">
 
-<input
+          <button
+            type="button"
+            className="backBtn"
+            onClick={prevStep}
+          >
+            <FaArrowLeft />
+            Back
+          </button>
 
-type="text"
+          <button
+            type="button"
+            className="nextBtn"
+            disabled={!isValid}
+            onClick={nextStep}
+          >
+            Continue
+            <FaArrowRight />
+          </button>
 
-name="landmark"
+        </div>
 
-placeholder="Nearby Landmark"
+      </div>
 
-value={bookingData.landmark}
+    </div>
 
-onChange={handleChange}
-
-/>
-
-</div>
-
-</div>
-
-<div className="inputGroup">
-
-<label>
-
-Pincode
-
-</label>
-
-<div className={`inputBox ${
-
-errors.pincode
-
-?
-
-"errorBorder"
-
-:
-
-bookingData.pincode
-
-?
-
-"successBorder"
-
-:
-
-""
-
-}`}>
-
-<FaMapPin className="inputIcon"/>
-
-<input
-
-type="text"
-
-name="pincode"
-
-placeholder="6 Digit Pincode"
-
-maxLength={6}
-
-value={bookingData.pincode}
-
-onChange={handleChange}
-
-/>
-
-</div>
-
-{
-
-errors.pincode &&
-
-<small className="error">
-
-{errors.pincode}
-
-</small>
-
-}
-
-</div>
-
-<div className="inputGroup">
-
-<label>
-
-City
-
-</label>
-
-<div className="inputBox disabledInput">
-
-<FaMapMarkerAlt className="inputIcon"/>
-
-<input
-
-type="text"
-
-name="city"
-
-placeholder="Will be auto-filled"
-
-value={bookingData.city}
-
-disabled
-
-readOnly
-
-/>
-
-</div>
-
-</div>
-
-<div className="inputGroup">
-
-<label>
-
-State
-
-</label>
-
-<div className="inputBox disabledInput">
-
-<FaMapMarkerAlt className="inputIcon"/>
-
-<input
-
-type="text"
-
-name="state"
-
-placeholder="Will be auto-filled"
-
-value={bookingData.state}
-
-disabled
-
-readOnly
-
-/>
-
-</div>
-
-</div>
-
-</div>
-
-<div className="buttonGroup">
-
-<button
-
-type="button"
-
-className="backBtn"
-
-onClick={prevStep}
-
->
-
-<FaArrowLeft/>
-
-Back
-
-</button>
-
-<button
-
-type="button"
-
-className="nextBtn"
-
-disabled={!isValid}
-
-onClick={nextStep}
-
->
-
-Continue
-
-<FaArrowRight/>
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-);
+  );
 
 }
 

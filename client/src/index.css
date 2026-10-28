@@ -1,111 +1,265 @@
+/* ==========================================
+   GOOGLE FONT
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+
+/* ==========================================
+   THEME VARIABLES
+========================================== */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+    --bg: #ffffff;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    --surface: #ffffff;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    --text: #111827;
+
+    --text-light: #64748b;
+
+    --border: #e5e7eb;
+
+    --primary: #2563eb;
+
+    --primary-dark: #1d4ed8;
+
+    --nav-bg: #ffffff;
+
+    --shadow: rgba(0, 0, 0, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* ==========================================
+   DARK THEME
+========================================== */
+
+html.dark {
+
+    --bg: #0f172a;
+
+    --surface: #1e293b;
+
+    --text: #f8fafc;
+
+    --text-light: #cbd5e1;
+
+    --border: #334155;
+
+    --primary: #3b82f6;
+
+    --primary-dark: #2563eb;
+
+    --nav-bg: #0f172a;
+
+    --shadow: rgba(0, 0, 0, 0.35);
 }
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   HTML
+========================================== */
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
 
 body {
-  margin: 0;
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    overflow-x: hidden;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
 }
+
+
+/* ==========================================
+   ROOT
+========================================== */
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+}
+
+
+/* ==========================================
+   COMMON ELEMENTS
+========================================== */
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+button {
+
+    font-family: inherit;
+
+}
+
+input,
+textarea,
+select {
+
+    font-family: inherit;
+
+}
+
+
+/* ==========================================
+   DARK MODE COMMON ELEMENTS
+========================================== */
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border-color: var(--border);
+
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+
+    color: #94a3b8;
+
+}
+
+
+/* ==========================================
+   SMOOTH THEME TRANSITION
+========================================== */
+
+body,
+.navbar,
+.service-card,
+.brand-card,
+.testimonial-card,
+.how-card,
+.cta,
+.footer {
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+}
+.customer-layout-content {
+  width: 100%;
+  min-height: 55vh;
+}
+
+.customer-feature-page {
+  width: min(100% - 40px, 1400px);
+  min-height: 60vh;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding: 28px 0 55px;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
+.customer-feature-back {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: #344258;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.customer-feature-back span {
+  font-size: 21px;
+}
+
+.customer-feature-card {
+  padding: 35px;
+  border: 1px solid #e4e9f1;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.customer-feature-eyebrow {
+  color: #087df0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.customer-feature-card h1 {
+  margin: 12px 0;
+  color: #030817;
+}
+
+.customer-feature-card p {
+  color: #738095;
+  line-height: 1.8;
+}
+
+.app-not-found {
+  display: flex;
+  min-height: 60vh;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.app-not-found a {
+  margin-top: 16px;
+  color: #087df0;
 }

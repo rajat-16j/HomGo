@@ -333,11 +333,11 @@
 
 .summary-row.total strong{
 
-    font-size:34px;
+    font-size:28px;
 
     font-weight:700;
 
-    color:var(--primary);
+    color:black ;
 
 }
 

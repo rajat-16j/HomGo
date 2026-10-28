@@ -4,9 +4,9 @@ import Stats from "../components/Stats/Stats";
 import Services from "../components/Services/Services";
 import Brands from "../components/Brands/Brands";
 import HowItWorks from "../components/HowItWorks/HowItWorks";
+import Rev from "../components/Rev/Rev";
 import Testimonials from "../components/Testimonials/Testimonials";
 import CTA from "../components/CTA/CTA";
-import Footer from "../components/Footer/Footer";
 
 function Home() {
   return (
@@ -16,12 +16,11 @@ function Home() {
       <Services />
       <Brands/>
       <HowItWorks />
+      <Rev />
       <Testimonials />
       <CTA />
       <Stats />
-      <Footer />
     </>
   );
 }
-
 export default Home;

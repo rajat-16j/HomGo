@@ -32,9 +32,6 @@ function ServicePage() {
 
           <div className="hero-buttons">
 
-            <button className="primary-btn">
-              Get Free Estimate
-            </button>
 
             <button className="secondary-btn">
               Book Inspection
@@ -155,11 +152,7 @@ function ServicePage() {
 
         <div className="help-buttons">
 
-          <button className="primary-btn">
-
-            Get Free Estimate
-
-          </button>
+  
 
           <button className="secondary-btn">
 
@@ -192,19 +185,27 @@ function ServicePage() {
         <div className="brands-grid">
 
           <div className="brand-card">
-            <img src="/images/brands/asian-paints.png" alt="Asian Paints" />
+            <img src="/images/asianpaints.png" alt="Asian Paints" />
           </div>
 
           <div className="brand-card">
-            <img src="/images/brands/berger.png" alt="Berger Paints" />
+            <img src="/images/berger.png" alt="Berger Paints" />
           </div>
 
           <div className="brand-card">
-            <img src="/images/brands/dulux.png" alt="Dulux" />
+            <img src="/images/dulux.png" alt="Dulux" />
           </div>
 
           <div className="brand-card">
-            <img src="/images/brands/nerolac.png" alt="Nerolac" />
+            <img src="/images/nerolac.png" alt="Nerolac" />
+          </div>
+
+          <div className="brand-card">
+            <img src="/images/birla.png" alt="Birla Opus" />
+          </div>
+
+          <div className="brand-card">
+            <img src="/images/nippon.png" alt="Nippon Paints" />
           </div>
 
         </div>
@@ -536,11 +537,7 @@ function ServicePage() {
 
         <div className="cta-buttons">
 
-          <button className="primary-btn">
-
-            Get Free Estimate
-
-          </button>
+          
 
           <button className="secondary-btn">
 

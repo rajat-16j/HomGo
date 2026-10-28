@@ -774,3 +774,55 @@ body{
     }
 
 }
+.register-error {
+  color: #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.register-success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.register-btn-main:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.back-to-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.back-to-login-btn:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.back-to-login-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}

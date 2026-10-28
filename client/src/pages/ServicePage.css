@@ -275,7 +275,7 @@ button{
 
     margin-bottom:10px;
 
-    color:white;
+    color:rgb(3, 3, 3);
 
 }
 
@@ -506,13 +506,12 @@ button{
 
 .brand-card img{
 
-    max-width:140px;
+    max-width:180px;
 
-    max-height:70px;
+    max-height:170px;
 
     object-fit:contain;
 
-    filter:grayscale(100%);
 
     transition:.3s;
 

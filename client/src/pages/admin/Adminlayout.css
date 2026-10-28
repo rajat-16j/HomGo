@@ -1,0 +1,107 @@
+/*=============================
+        LAYOUT
+==============================*/
+
+.admin-layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+    background:#F5F7FB;
+
+}
+
+/*=============================
+        MAIN
+==============================*/
+
+.admin-main{
+
+    flex:1;
+
+    margin-left:260px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-height:100vh;
+
+    transition:.3s;
+
+}
+
+/*=============================
+        CONTENT
+==============================*/
+
+.admin-content{
+
+    flex:1;
+
+    padding:24px;
+
+    overflow-x:hidden;
+
+    overflow-y:auto;
+
+}
+
+/*=============================
+        OVERLAY
+==============================*/
+
+.sidebar-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:998;
+
+}
+
+/*=============================
+        LAPTOP
+==============================*/
+
+@media(max-width:992px){
+
+    .admin-main{
+
+        margin-left:0;
+
+    }
+
+}
+
+/*=============================
+        MOBILE
+==============================*/
+
+@media(max-width:768px){
+
+    .admin-content{
+
+        padding:18px;
+
+    }
+
+}
+
+/*=============================
+        SMALL MOBILE
+==============================*/
+
+@media(max-width:480px){
+
+    .admin-content{
+
+        padding:15px;
+
+    }
+
+}

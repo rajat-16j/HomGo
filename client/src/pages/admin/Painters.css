@@ -1,0 +1,1212 @@
+.painters-page{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:25px;
+
+}
+
+.painters-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+.painters-header h1{
+
+    font-size:32px;
+
+    color:#111827;
+
+}
+
+.painters-header p{
+
+    margin-top:6px;
+
+    color:#64748B;
+
+}
+
+.add-painter-btn{
+
+    border:none;
+
+    background:#2563EB;
+
+    color:#fff;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.add-painter-btn:hover{
+
+    background:#1D4ED8;
+
+}
+
+.painters-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+
+    gap:24px;
+
+}
+
+.painter-card{
+
+    background:#fff;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    transition:.3s;
+
+}
+
+.painter-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.painter-avatar{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:50%;
+
+    background:#2563EB;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.painter-card h3{
+
+    color:#111827;
+
+    margin-bottom:5px;
+
+}
+
+.painter-card p{
+
+    color:#64748B;
+
+    margin-bottom:20px;
+
+}
+
+.painter-info{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:14px;
+
+    padding-bottom:10px;
+
+    border-bottom:1px solid #F1F5F9;
+
+}
+
+.available{
+
+    color:#16A34A;
+
+}
+
+.busy{
+
+    color:#DC2626;
+
+}
+
+.painter-actions{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:20px;
+
+}
+
+.view-btn,
+
+.edit-btn{
+
+    flex:1;
+
+    border:none;
+
+    height:42px;
+
+    border-radius:10px;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+.view-btn{
+
+    background:#2563EB;
+
+}
+
+.edit-btn{
+
+    background:#7C3AED;
+
+}
+
+.view-btn:hover{
+
+    background:#1D4ED8;
+
+}
+
+.edit-btn:hover{
+
+    background:#6D28D9;
+
+}
+
+@media(max-width:768px){
+
+    .painters-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+/* ============================= */
+/* PAINTER MODAL */
+/* ============================= */
+
+.painter-modal-overlay{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+
+    background:rgba(15,23,42,.55);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    z-index:1000;
+
+}
+
+.painter-modal{
+
+    width:100%;
+
+    max-width:520px;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.20);
+
+    animation:painterModalOpen .25s ease;
+
+}
+
+@keyframes painterModalOpen{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-15px) scale(.98);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+.painter-modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    margin-bottom:25px;
+
+}
+
+.painter-modal-header h2{
+
+    margin:0;
+
+    color:#111827;
+
+    font-size:24px;
+
+}
+
+.painter-modal-header p{
+
+    margin-top:6px;
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+.painter-modal-close{
+
+    border:none;
+
+    background:#F1F5F9;
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:50%;
+
+    font-size:24px;
+
+    color:#475569;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.painter-modal-close:hover{
+
+    background:#E2E8F0;
+
+}
+
+.painter-form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+
+    margin-bottom:17px;
+
+}
+
+.painter-form-group label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#374151;
+
+}
+
+.painter-form-group input,
+
+.painter-form-group select{
+
+    width:100%;
+
+    height:44px;
+
+    padding:0 13px;
+
+    border:1px solid #D1D5DB;
+
+    border-radius:9px;
+
+    outline:none;
+
+    font-size:14px;
+
+    color:#111827;
+
+    box-sizing:border-box;
+
+    transition:.2s;
+
+}
+
+.painter-form-group input:focus,
+
+.painter-form-group select:focus{
+
+    border-color:#2563EB;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);
+
+}
+
+.painter-form-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    margin-top:25px;
+
+}
+
+.painter-cancel-btn,
+
+.painter-save-btn{
+
+    border:none;
+
+    padding:11px 20px;
+
+    border-radius:9px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+.painter-cancel-btn{
+
+    background:#F1F5F9;
+
+    color:#475569;
+
+}
+
+.painter-cancel-btn:hover{
+
+    background:#E2E8F0;
+
+}
+
+.painter-save-btn{
+
+    background:#2563EB;
+
+    color:#fff;
+
+}
+
+.painter-save-btn:hover{
+
+    background:#1D4ED8;
+
+}
+
+.painter-save-btn:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}
+
+
+/* ============================= */
+/* LOADING / ERROR */
+/* ============================= */
+
+.painters-message{
+
+    background:#fff;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:30px;
+
+    text-align:center;
+
+    color:#64748B;
+
+}
+
+.painters-error{
+
+    background:#FEF2F2;
+
+    border:1px solid #FECACA;
+
+    color:#DC2626;
+
+    border-radius:14px;
+
+    padding:16px;
+
+    text-align:center;
+
+}
+/* ================================= */
+/* PAINTER AVAILABILITY */
+/* ================================= */
+
+.painter-availability {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.availability-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.availability-header span {
+    color: #64748B;
+}
+
+.availability-header strong {
+    color: #111827;
+    font-size: 14px;
+}
+
+
+/* ================================= */
+/* FIVE JOB DOTS */
+/* ================================= */
+
+.availability-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.job-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: block;
+    transition: 0.3s;
+}
+
+.available-dot {
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.occupied {
+    background: #EF4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+.availability-text {
+    margin-top: 9px;
+    font-size: 12px;
+    color: #64748B;
+}
+
+
+/* ================================= */
+/* STATUS */
+/* ================================= */
+
+.active-status {
+    color: #16A34A;
+}
+
+.inactive-status {
+    color: #DC2626;
+}
+
+
+/* ================================= */
+/* CAPACITY INFO */
+/* ================================= */
+
+.painter-capacity-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #F8FAFC;
+
+    border: 1px solid #E2E8F0;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+
+.painter-capacity-info span {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.painter-capacity-info strong {
+    color: #2563EB;
+    font-size: 14px;
+}
+
+/* ================================= */
+/* VIEW PAINTER MODAL */
+/* ================================= */
+
+.painter-view-modal {
+    max-width: 560px;
+}
+
+.painter-view-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.painter-view-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #2563EB;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.painter-view-profile h3 {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 20px;
+}
+
+.painter-view-profile span {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.painter-view-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.painter-view-detail {
+    padding: 13px;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.painter-view-detail span {
+    display: block;
+    color: #64748B;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.painter-view-detail strong {
+    color: #111827;
+    font-size: 14px;
+}
+
+.painter-view-capacity {
+    margin-top: 18px;
+    padding: 15px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+
+/* ================================= */
+/* MOBILE VIEW MODAL */
+/* ================================= */
+
+@media (max-width: 520px) {
+
+    .painter-view-details {
+        grid-template-columns: 1fr;
+    }
+
+    .painter-modal {
+        padding: 20px;
+    }
+
+
+}
+
+
+/* =========================================
+   PAINTER MODAL - COMPACT LAYOUT
+========================================= */
+
+.painter-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.painter-modal {
+  width: 100%;
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.painter-view-modal {
+  max-width: 700px;
+  padding: 20px;
+}
+
+.painter-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.painter-modal-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.painter-modal-header p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.painter-modal-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.painter-modal-close:hover {
+  background: #e2e8f0;
+}
+
+/* =========================================
+   PAINTER PROFILE
+========================================= */
+
+.painter-view-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  margin-bottom: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.painter-view-avatar {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.painter-view-profile h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 17px;
+}
+
+.painter-view-profile span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   PAINTER DETAILS GRID
+========================================= */
+
+.painter-view-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.painter-view-detail {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.painter-view-detail span,
+.painter-booking-grid span,
+.painter-booking-address span {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.painter-view-detail strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.active-status {
+  color: #15803d !important;
+}
+
+.inactive-status {
+  color: #b91c1c !important;
+}
+
+/* =========================================
+   JOB CAPACITY
+========================================= */
+
+.painter-view-capacity {
+  padding: 13px;
+  margin-bottom: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.availability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.availability-header strong {
+  font-size: 12px;
+}
+
+.availability-text {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   ASSIGNED BOOKINGS
+========================================= */
+
+.painter-assigned-bookings {
+  margin-top: 6px;
+}
+
+.painter-bookings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.painter-bookings-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.painter-bookings-heading > span {
+  min-width: 25px;
+  height: 25px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.painter-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.painter-booking-card {
+  padding: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.painter-booking-card:hover {
+  border-color: #93c5fd;
+}
+
+.painter-booking-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.painter-booking-top > strong {
+  color: #1e293b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.painter-booking-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.painter-booking-status.confirmed,
+.painter-booking-status.completed,
+.painter-booking-status.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.painter-booking-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.painter-booking-status.cancelled,
+.painter-booking-status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.painter-booking-status.in-progress,
+.painter-booking-status.assigned {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.painter-booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.painter-booking-grid > div {
+  min-width: 0;
+}
+
+.painter-booking-grid strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.painter-booking-address {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f7;
+}
+
+.painter-booking-address p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.painter-bookings-message,
+.painter-bookings-error {
+  padding: 15px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.painter-bookings-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* =========================================
+   ADD / EDIT PAINTER FORMS
+========================================= */
+
+.painter-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.painter-form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+}
+
+.painter-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.painter-form-group label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.painter-form-group input,
+.painter-form-group select,
+.painter-form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.painter-form-group input:focus,
+.painter-form-group select:focus,
+.painter-form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.painter-form-group textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+/* =========================================
+   MODAL ACTION BUTTONS
+========================================= */
+
+.painter-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.painter-cancel-btn,
+.painter-save-btn {
+  min-height: 38px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.painter-cancel-btn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.painter-cancel-btn:hover {
+  background: #e2e8f0;
+}
+
+.painter-save-btn {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.painter-save-btn:hover {
+  background: #1d4ed8;
+}
+
+.painter-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .painter-modal-overlay {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .painter-modal,
+  .painter-view-modal {
+    max-height: 94vh;
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .painter-modal-header h2 {
+    font-size: 18px;
+  }
+
+  .painter-view-details,
+  .painter-booking-grid,
+  .painter-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .painter-form-group.full-width {
+    grid-column: auto;
+  }
+
+  .painter-bookings-list {
+    max-height: 220px;
+  }
+
+  .painter-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .painter-form-actions button {
+    width: 100%;
+  }
+}
