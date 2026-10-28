@@ -1,4 +1,4 @@
-import "./Brands.css";
+import "./brands.css";
 
 const brands = [
   {
