@@ -130,7 +130,6 @@ function Footer() {
             <p>9:00 AM - 7:00 PM</p>
 
           </div>
-
         </div>
 
       </div>
