@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -13,6 +12,7 @@ import {
   FaHome,
 } from "react-icons/fa";
 
+import LegalModal from "../components/LegalModal";
 import "./Login.css";
 
 const API_BASE_URL =
@@ -25,6 +25,9 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [legalType, setLegalType] = useState(null);
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
 
   const [formData, setFormData] = useState({
     phone: "",
@@ -112,7 +115,10 @@ function Login() {
     storage.setItem("customerToken", data.token);
     storage.setItem("customerLoggedIn", "true");
     storage.setItem("customerId", account.id || account._id || "");
-    storage.setItem("customerName", account.fullName || account.name || "");
+    storage.setItem(
+      "customerName",
+      account.fullName || account.name || ""
+    );
     storage.setItem(
       "customerEmail",
       account.email || formData.email.trim().toLowerCase()
@@ -135,8 +141,6 @@ function Login() {
 
     const storage = formData.remember ? localStorage : sessionStorage;
 
-    // Try an endpoint and distinguish server/network errors from
-    // ordinary authentication failures.
     const attemptLogin = async (endpoint) => {
       const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         method: "POST",
@@ -158,7 +162,7 @@ function Login() {
     };
 
     try {
-      // 1. Try Customer login.
+      // 1. Customer login
       let customerResult;
 
       try {
@@ -170,10 +174,16 @@ function Login() {
         return;
       }
 
-      const { response: customerResponse, data: customerData } =
-        customerResult;
+      const {
+        response: customerResponse,
+        data: customerData,
+      } = customerResult;
 
-      if (customerResponse.ok && customerData.success && customerData.token) {
+      if (
+        customerResponse.ok &&
+        customerData.success &&
+        customerData.token
+      ) {
         const account = customerData.user || {};
         const role = String(account.role || "customer").toLowerCase();
 
@@ -184,8 +194,6 @@ function Login() {
         }
 
         if (role === "painter") {
-          // This endpoint should not normally return a painter because
-          // painters are stored in the separate Painter model.
           setError(
             "Account configuration issue. Please contact support."
           );
@@ -197,7 +205,7 @@ function Login() {
         return;
       }
 
-      // 2. Try Painter login.
+      // 2. Painter login
       let painterResult;
 
       try {
@@ -209,15 +217,22 @@ function Login() {
         return;
       }
 
-      const { response: painterResponse, data: painterData } = painterResult;
+      const {
+        response: painterResponse,
+        data: painterData,
+      } = painterResult;
 
-      if (painterResponse.ok && painterData.success && painterData.token) {
+      if (
+        painterResponse.ok &&
+        painterData.success &&
+        painterData.token
+      ) {
         saveAuth(storage, painterData, "painter");
         navigate("/painter/dashboard", { replace: true });
         return;
       }
 
-      // 3. Try Admin login.
+      // 3. Admin login
       let adminResult;
 
       try {
@@ -229,16 +244,25 @@ function Login() {
         return;
       }
 
-      const { response: adminResponse, data: adminData } = adminResult;
+      const {
+        response: adminResponse,
+        data: adminData,
+      } = adminResult;
 
-      if (adminResponse.ok && adminData.success && adminData.token) {
+      if (
+        adminResponse.ok &&
+        adminData.success &&
+        adminData.token
+      ) {
         const admin = adminData.admin || {};
 
         if (
           admin.role &&
           String(admin.role).toLowerCase() !== "admin"
         ) {
-          setError("This account does not have administrator access.");
+          setError(
+            "This account does not have administrator access."
+          );
           return;
         }
 
@@ -247,8 +271,7 @@ function Login() {
         return;
       }
 
-      // Prefer meaningful account-specific errors, such as a painter
-      // awaiting approval. Generic invalid-credential messages come last.
+      // Prefer meaningful account-specific errors
       const messages = [
         customerData?.message,
         painterData?.message,
@@ -277,6 +300,13 @@ function Login() {
     e.preventDefault();
     setError("");
 
+    if (!acceptedLegal) {
+      setError(
+        "Please accept the Privacy Policy and Terms & Conditions to continue."
+      );
+      return;
+    }
+
     if (loginType === "otp") {
       setError(
         "OTP login is not connected yet. Please use Password Login."
@@ -301,9 +331,9 @@ function Login() {
           <h2>Welcome Back</h2>
 
           <p>
-            India's trusted premium home painting platform. Book verified
-            painters, get free inspections, transparent quotations and
-            premium quality finishes.
+            India's trusted premium home painting platform. Book
+            verified painters, get free inspections, transparent
+            quotations and premium quality finishes.
           </p>
 
           <div className="login-features">
@@ -332,7 +362,9 @@ function Login() {
 
           <h2>Welcome Back 👋</h2>
 
-          <p>Login to continue booking premium home services.</p>
+          <p>
+            Login to continue booking premium home services.
+          </p>
 
           {error && (
             <div className="login-error" role="alert">
@@ -345,7 +377,9 @@ function Login() {
             <button
               type="button"
               className={
-                loginType === "otp" ? "switch-btn active" : "switch-btn"
+                loginType === "otp"
+                  ? "switch-btn active"
+                  : "switch-btn"
               }
               onClick={() => {
                 setLoginType("otp");
@@ -467,11 +501,44 @@ function Login() {
                     Remember Me
                   </label>
 
-                  <Link to="/forgot-password">Forgot Password?</Link>
+                  <Link to="/forgot-password">
+                    Forgot Password?
+                  </Link>
                 </div>
               </>
             )}
 
+            {/* SINGLE LEGAL CONSENT */}
+            <div className="login-legal-consent">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={acceptedLegal}
+                  onChange={(e) =>
+                    setAcceptedLegal(e.target.checked)
+                  }
+                />
+
+                <span>
+                  I agree to the{" "}
+                  <button
+                    type="button"
+                    onClick={() => setLegalType("terms")}
+                  >
+                    Terms &amp; Conditions
+                  </button>{" "}
+                  and{" "}
+                  <button
+                    type="button"
+                    onClick={() => setLegalType("privacy")}
+                  >
+                    Privacy Policy
+                  </button>.
+                </span>
+              </label>
+            </div>
+
+            {/* LOGIN BUTTON */}
             <button
               className="login-btn-main"
               type="submit"
@@ -510,17 +577,21 @@ function Login() {
               Are you a painter?{" "}
               <Link to="/painter/login">Painter Login</Link>
               {" | "}
-              <Link to="/painter/register">Register as Painter</Link>
+              <Link to="/painter/register">
+                Register as Painter
+              </Link>
             </div>
           </form>
-
-          <div className="login-footer">
-            By continuing you agree to our{" "}
-            <Link to="/terms">Terms &amp; Conditions</Link> and{" "}
-            <Link to="/privacy">Privacy Policy</Link>.
-          </div>
         </div>
       </div>
+
+      {/* LEGAL DOCUMENT POPUP */}
+      {legalType && (
+        <LegalModal
+          type={legalType}
+          onClose={() => setLegalType(null)}
+        />
+      )}
     </div>
   );
 }

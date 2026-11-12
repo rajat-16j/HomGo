@@ -34,6 +34,8 @@ import CustomerInspections from "./pages/customer/CustomerInspections";
 import CustomerPainters from "./pages/customer/CustomerPainters";
 import CustomerNotifications from "./pages/customer/CustomerNotifications";
 import CustomerSupport from "./pages/customer/CustomerSupport";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermConditions from "./pages/TermConditions";
 
 /* ================= ADMIN ================= */
 
@@ -201,6 +203,24 @@ function App() {
             </MainLayout>
           }
         />
+
+        <Route
+          path="/privacy-policy"
+          element={
+            <MainLayout>
+              <PrivacyPolicy />
+            </MainLayout>
+          }
+        />
+
+        <Route
+  path="/terms-and-conditions"
+  element={
+    <MainLayout>
+      <TermConditions />
+    </MainLayout>
+  }
+/>
 
         {/* ================= UNIFIED AUTHENTICATION ================= */}
 

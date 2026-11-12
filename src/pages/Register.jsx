@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -13,6 +12,7 @@ import {
   FaArrowLeft,
 } from "react-icons/fa";
 
+import LegalModal from "../components/LegalModal";
 import "./Register.css";
 
 function Register() {
@@ -24,6 +24,8 @@ function Register() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const [legalType, setLegalType] = useState(null);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -79,7 +81,9 @@ function Register() {
     }
 
     if (!formData.agree) {
-      setError("Please agree to the Terms & Conditions");
+      setError(
+        "Please agree to the Privacy Policy and Terms & Conditions."
+      );
       return;
     }
 
@@ -109,7 +113,9 @@ function Register() {
         return;
       }
 
-      setSuccess("Account created successfully! Redirecting to login...");
+      setSuccess(
+        "Account created successfully! Redirecting to login..."
+      );
 
       setTimeout(() => {
         navigate("/login");
@@ -155,6 +161,7 @@ function Register() {
       <div className="register-right">
         <div className="register-card">
           <h2>Create Account</h2>
+
           <p>Register to book premium home services.</p>
 
           {error && (
@@ -173,6 +180,7 @@ function Register() {
             {/* FULL NAME */}
             <div className="input-group">
               <FaUser className="input-icon" />
+
               <input
                 type="text"
                 name="fullName"
@@ -187,6 +195,7 @@ function Register() {
             {/* PHONE */}
             <div className="input-group">
               <FaPhoneAlt className="input-icon" />
+
               <input
                 type="tel"
                 name="phone"
@@ -204,6 +213,7 @@ function Register() {
             {/* EMAIL */}
             <div className="input-group">
               <FaEnvelope className="input-icon" />
+
               <input
                 type="email"
                 name="email"
@@ -218,6 +228,7 @@ function Register() {
             {/* PASSWORD */}
             <div className="input-group">
               <FaLock className="input-icon" />
+
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -232,8 +243,12 @@ function Register() {
               <button
                 type="button"
                 className="eye-btn"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
+                onClick={() =>
+                  setShowPassword((prev) => !prev)
+                }
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
@@ -242,6 +257,7 @@ function Register() {
             {/* CONFIRM PASSWORD */}
             <div className="input-group">
               <FaLock className="input-icon" />
+
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 name="confirmPassword"
@@ -258,13 +274,15 @@ function Register() {
                 aria-label={
                   showConfirmPassword ? "Hide password" : "Show password"
                 }
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                onClick={() =>
+                  setShowConfirmPassword((prev) => !prev)
+                }
               >
                 {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
 
-            {/* TERMS */}
+            {/* SINGLE LEGAL CONSENT */}
             <div className="register-options">
               <label>
                 <input
@@ -274,8 +292,25 @@ function Register() {
                   onChange={handleChange}
                   required
                 />
-                I agree to the{" "}
-                <Link to="/terms">Terms &amp; Conditions</Link>
+
+                <span>
+                  I agree to the{" "}
+                  <button
+                    type="button"
+                    className="legal-text-link"
+                    onClick={() => setLegalType("terms")}
+                  >
+                    Terms &amp; Conditions
+                  </button>{" "}
+                  and{" "}
+                  <button
+                    type="button"
+                    className="legal-text-link"
+                    onClick={() => setLegalType("privacy")}
+                  >
+                    Privacy Policy
+                  </button>.
+                </span>
               </label>
             </div>
 
@@ -304,8 +339,10 @@ function Register() {
             {otpSent && (
               <div className="otp-section">
                 <h3>Verify Your Phone Number</h3>
+
                 <p>
-                  Enter the 6 digit OTP sent to <strong>{formData.phone}</strong>
+                  Enter the 6 digit OTP sent to{" "}
+                  <strong>{formData.phone}</strong>
                 </p>
 
                 <div className="input-group">
@@ -351,18 +388,20 @@ function Register() {
 
             {/* LOGIN */}
             <div className="login-link">
-              Already have an account? <Link to="/login">Login</Link>
+              Already have an account?{" "}
+              <Link to="/login">Login</Link>
             </div>
           </form>
-
-          {/* FOOTER */}
-          <div className="register-footer">
-            By creating an account you agree to our{" "}
-            <Link to="/privacy">Privacy Policy</Link> and{" "}
-            <Link to="/terms">Terms &amp; Conditions</Link>
-          </div>
         </div>
       </div>
+
+      {/* LEGAL DOCUMENT POPUP */}
+      {legalType && (
+        <LegalModal
+          type={legalType}
+          onClose={() => setLegalType(null)}
+        />
+      )}
     </div>
   );
 }

@@ -487,46 +487,42 @@ body{
 
 }
 
-/* ==========================================
-   GOOGLE BUTTON
-========================================== */
 
-.google-btn{
+/* GOOGLE BUTTON */
 
-    width:100%;
-
-    padding:15px;
-
-    border-radius:12px;
-
-    border:1px solid #dbe4f0;
-
-    background:#e4570b;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    gap:12px;
-
-    cursor:pointer;
-
-    font-size:15px;
-
-    font-weight:600;
-
-    transition:.3s;
-
+.login-card .google-btn {
+  width: 100%;
+  min-height: 64px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #dbe4f0;
+  background: #000000 !important;
+  color: #ffffff !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
-.google-btn:hover{
+/* HOVER EFFECT */
 
-    background:#000000;
+.login-card .google-btn:hover {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+}
 
-    transform:translateY(-2px);
+/* CLICK EFFECT */
 
+.login-card .google-btn:active {
+  background: #e2e8f0 !important;
+  transform: scale(0.99);
 }
 
 /* ==========================================
@@ -901,4 +897,59 @@ body{
   .approval-note {
     font-size: 12px;
   }
+}
+.login-legal-consent {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.login-legal-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.login-legal-consent input {
+  margin-top: 4px;
+  accent-color: #2563eb;
+}
+
+.login-legal-consent button,
+.login-footer button,
+.register-footer button,
+.legal-text-link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-legal-consent button:hover,
+.login-footer button:hover,
+.register-footer button:hover,
+.legal-text-link:hover {
+  text-decoration: underline;
+}
+.login-legal-consent button,
+.legal-text-link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-legal-consent button:hover,
+.legal-text-link:hover {
+  text-decoration: underline;
 }

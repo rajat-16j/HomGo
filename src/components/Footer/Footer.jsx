@@ -117,7 +117,7 @@ function Footer() {
             <p>
               <FaEnvelope className="footer-icon" />
               <a href="mailto:homgo.help@gmail.com">
-                homgo.help@gmail.com
+                homgo.support@gmail.com
               </a>
             </p>
 
@@ -153,7 +153,6 @@ function Footer() {
 
           <span>|</span>
 
-          <Link to="/refund-policy">Refund Policy</Link>
 
         </div>
 

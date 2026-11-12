@@ -826,3 +826,19 @@ body{
   outline: 2px solid #2563eb;
   outline-offset: 3px;
 }
+.login-legal-consent button,
+.legal-text-link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-legal-consent button:hover,
+.legal-text-link:hover {
+  text-decoration: underline;
+}
