@@ -1,0 +1,348 @@
+/*=========================================================
+                    SIDEBAR
+=========================================================*/
+
+.admin-sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:#111827;
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    flex-direction:column;
+
+    z-index:999;
+
+    transition:transform .35s ease;
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+}
+
+/*=========================================================
+                    HEADER
+=========================================================*/
+
+.sidebar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:24px 20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar-logo h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#FFFFFF;
+
+}
+
+.sidebar-logo span{
+
+    color:#2c75f3;
+
+}
+
+.sidebar-logo p{
+
+    margin-top:5px;
+
+    color:#9CA3AF;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+}
+
+.sidebar-close{
+
+    display:none;
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#1F2937;
+
+    color:#FFFFFF;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+/*=========================================================
+                    MENU
+=========================================================*/
+
+.sidebar-menu{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:18px 12px;
+
+}
+
+.sidebar-menu::-webkit-scrollbar{
+
+    width:5px;
+
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb{
+
+    background:#374151;
+
+    border-radius:20px;
+
+}
+
+/*=========================================================
+                    LINKS
+=========================================================*/
+
+.sidebar-link{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:14px 16px;
+
+    margin-bottom:8px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:#D1D5DB;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.sidebar-link svg{
+
+    min-width:20px;
+
+    font-size:18px;
+
+}
+
+.sidebar-link:hover{
+
+    background:#1F2937;
+
+    color:#FFFFFF;
+
+}
+
+.sidebar-link.active{
+
+    background:#DC2626;
+
+    color:#FFFFFF;
+
+}
+/*=========================================================
+                    FOOTER
+=========================================================*/
+
+.sidebar-footer{
+
+    padding:16px 12px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar-link.logout{
+
+    color:#FCA5A5;
+
+}
+
+.sidebar-link.logout:hover{
+
+    background:#7F1D1D;
+
+    color:#FFFFFF;
+
+}
+
+.sidebar-link.logout:hover svg{
+
+    color:#FFFFFF;
+
+}
+
+/*=========================================================
+                    TABLET
+=========================================================*/
+
+@media (max-width:992px){
+
+    .admin-sidebar{
+
+        transform:translateX(-100%);
+
+        width:270px;
+
+        box-shadow:0 20px 50px rgba(0,0,0,.30);
+
+    }
+
+    .admin-sidebar.open{
+
+        transform:translateX(0);
+
+    }
+
+    .sidebar-close{
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+    }
+
+}
+
+/*=========================================================
+                    MOBILE
+=========================================================*/
+
+@media (max-width:768px){
+
+    .admin-sidebar{
+
+        width:250px;
+
+    }
+
+    .sidebar-header{
+
+        padding:20px 18px;
+
+    }
+
+    .sidebar-logo h2{
+
+        font-size:26px;
+
+    }
+
+    .sidebar-menu{
+
+        padding:16px 10px;
+
+    }
+
+    .sidebar-link{
+
+        padding:13px 14px;
+
+        font-size:14px;
+
+        gap:12px;
+
+    }
+
+    .sidebar-link svg{
+
+        font-size:17px;
+
+    }
+
+}
+
+/*=========================================================
+                    SMALL MOBILE
+=========================================================*/
+
+@media (max-width:480px){
+
+    .admin-sidebar{
+
+        width:230px;
+
+    }
+
+    .sidebar-header{
+
+        padding:18px 16px;
+
+    }
+
+    .sidebar-logo h2{
+
+        font-size:24px;
+
+    }
+
+    .sidebar-logo p{
+
+        font-size:11px;
+
+    }
+
+    .sidebar-link{
+
+        padding:12px;
+
+        font-size:13px;
+
+    }
+
+}
+
+/*=========================================================
+                    LARGE SCREEN
+=========================================================*/
+
+@media (min-width:1400px){
+
+    .admin-sidebar{
+
+        width:280px;
+
+    }
+
+}
