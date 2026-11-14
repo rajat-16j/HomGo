@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -13,6 +14,7 @@ import {
 } from "react-icons/fa";
 
 import LegalModal from "../components/LegalModal";
+import API_URL from "../config/api";
 import "./Register.css";
 
 function Register() {
@@ -91,7 +93,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/users/register`,
+        `${API_URL}/users/register`,
         {
           method: "POST",
           headers: {

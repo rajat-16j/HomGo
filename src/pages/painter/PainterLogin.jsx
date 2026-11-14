@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-const API = "http://localhost:5000/api";
+import API_URL from "../../config/api";
 
 export default function PainterLogin() {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ export default function PainterLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API}/painters/login`, {
+      const response = await fetch(`${API_URL}/painters/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
