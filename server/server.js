@@ -25,12 +25,48 @@ dotenv.config();
 const app = express();
 
 // ==========================================
-// MIDDLEWARE
+// CORS CONFIGURATION
 // ==========================================
 
-app.use(cors());
+const allowedOrigins = [
+  "https://homgo.vercel.app",
+];
 
-// Allow profile photo Base64 data URLs in JSON requests.
+const corsOptions = {
+  origin: function (origin, callback) {
+    // Allow requests without an Origin header
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(
+      new Error(`CORS blocked for origin: ${origin}`)
+    );
+  },
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+  ],
+
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+
+// ==========================================
+// BODY PARSING MIDDLEWARE
+// ==========================================
+
 app.use(express.json({ limit: "10mb" }));
 
 app.use(
@@ -68,7 +104,6 @@ app.use("/api/payments", paymentRoutes);
 
 app.use("/api/reports", reportRoutes);
 
-// Enquiry routes
 app.use("/api/enquiries", enquiryRoutes);
 
 // ==========================================
@@ -79,6 +114,19 @@ app.get("/", (req, res) => {
   res.json({
     success: true,
     message: "HomGo backend is running successfully",
+  });
+});
+
+// ==========================================
+// ERROR HANDLER
+// ==========================================
+
+app.use((err, req, res, next) => {
+  console.error("Server Error:", err.message);
+
+  res.status(err.message.startsWith("CORS blocked") ? 403 : 500).json({
+    success: false,
+    message: err.message || "Internal server error",
   });
 });
 
