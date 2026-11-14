@@ -1,8 +1,8 @@
-
 import { useCallback, useEffect, useState } from "react";
+import API_URL from "../../config/api";
 import "./Painters.css";
 
-const API = "http://localhost:5000/api";
+const API = API_URL;
 
 const EMPTY_FORM = {
   name: "",
@@ -572,17 +572,20 @@ function Painters() {
               {!bookingsLoading && bookingsError && (
                 <p className="painter-bookings-error">
                   {bookingsError}
-                  <button type="button" onClick={async () => {
-                    setBookingsLoading(true);
-                    setBookingsError("");
-                    try {
-                      await loadBookings();
-                    } catch (err) {
-                      setBookingsError(err.message);
-                    } finally {
-                      setBookingsLoading(false);
-                    }
-                  }}>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setBookingsLoading(true);
+                      setBookingsError("");
+                      try {
+                        await loadBookings();
+                      } catch (err) {
+                        setBookingsError(err.message);
+                      } finally {
+                        setBookingsLoading(false);
+                      }
+                    }}
+                  >
                     Retry
                   </button>
                 </p>

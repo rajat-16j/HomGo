@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./Reports.css";
+import API_URL from "../../config/api";
 
 import {
   FaChartLine,
@@ -9,10 +10,6 @@ import {
   FaUsers,
   FaDownload,
 } from "react-icons/fa";
-
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-).replace(/\/$/, "");
 
 const PERIOD_OPTIONS = [
   { label: "Last 6 Months", value: "6months" },
@@ -316,7 +313,8 @@ function Reports() {
             <strong>
               {PERIOD_OPTIONS.find((option) => option.value === period)?.label}
             </strong>
-            . {summary.totalRevenue === 0
+            .{" "}
+            {summary.totalRevenue === 0
               ? "No paid payment records were found for this period."
               : "Collected revenue includes records marked Paid."}
           </div>

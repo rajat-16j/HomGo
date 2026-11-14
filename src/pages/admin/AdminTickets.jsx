@@ -13,9 +13,9 @@ import {
   FaExclamationCircle,
 } from "react-icons/fa";
 import "./AdminTickets.css";
+import API_URL from "../../config/api";
 
-const API =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API = API_URL;
 
 const STATUSES = ["All", "Open", "In Progress", "Resolved", "Closed"];
 

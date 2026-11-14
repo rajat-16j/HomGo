@@ -13,8 +13,9 @@ import {
   FaTrash,
   FaTimes,
 } from "react-icons/fa";
+import API_URL from "../../config/api";
 
-const API_URL = "http://localhost:5000/api/services";
+const SERVICES_API_URL = `${API_URL}/services`;
 
 const emptyForm = {
   name: "",
@@ -88,6 +89,7 @@ const inferCategory = (name = "") => {
   if (value.includes("exterior")) return "Exterior";
   if (value.includes("texture")) return "Texture";
   if (value.includes("putty")) return "Preparation";
+
   if (
     value.includes("waterproof") ||
     value.includes("water proof")
@@ -141,7 +143,7 @@ function Services() {
     setError("");
 
     try {
-      const response = await fetch(API_URL);
+      const response = await fetch(SERVICES_API_URL);
       const data = await response.json();
 
       if (!response.ok) {
@@ -349,8 +351,8 @@ function Services() {
 
       const response = await fetch(
         isEditing
-          ? `${API_URL}/${serviceId}`
-          : API_URL,
+          ? `${SERVICES_API_URL}/${serviceId}`
+          : SERVICES_API_URL,
         {
           method: isEditing ? "PUT" : "POST",
           headers: {
@@ -425,7 +427,7 @@ function Services() {
 
     try {
       const response = await fetch(
-        `${API_URL}/${serviceId}`,
+        `${SERVICES_API_URL}/${serviceId}`,
         {
           method: "DELETE",
         }

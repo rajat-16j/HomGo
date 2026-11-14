@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import API_URL from "../../config/api";
 import "./Bookings.css";
 
 import {
@@ -71,7 +72,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        "http://localhost:5000/api/bookings",
+        `${API_URL}/bookings`,
         {
           headers: token
             ? { Authorization: `Bearer ${token}` }
@@ -103,7 +104,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        "http://localhost:5000/api/painters",
+        `${API_URL}/painters`,
         {
           headers: token
             ? { Authorization: `Bearer ${token}` }
@@ -178,7 +179,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${booking._id}`,
+        `${API_URL}/bookings/${booking._id}`,
         {
           method: "DELETE",
           headers: token
@@ -308,7 +309,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${editingBooking._id}`,
+        `${API_URL}/bookings/${editingBooking._id}`,
         {
           method: "PUT",
           headers: {
@@ -376,7 +377,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${viewingBooking._id}/painter`,
+        `${API_URL}/bookings/${viewingBooking._id}/painter`,
         {
           method: "PATCH",
           headers: {
@@ -451,7 +452,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${viewingBooking._id}/painter`,
+        `${API_URL}/bookings/${viewingBooking._id}/painter`,
         {
           method: "PATCH",
           headers: {
@@ -524,7 +525,7 @@ function Bookings() {
       const token = getAdminToken();
 
       const response = await fetch(
-        `http://localhost:5000/api/bookings/${booking._id}/status`,
+        `${API_URL}/bookings/${booking._id}/status`,
         {
           method: "PATCH",
           headers: {

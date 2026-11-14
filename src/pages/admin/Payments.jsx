@@ -1,10 +1,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./Payments.css";
-
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
-).replace(/\/$/, "");
+import API_URL from "../../config/api";
 
 const METHODS = ["UPI", "Cash", "Bank Transfer"];
 const STATUSES = ["Pending", "Paid", "Failed", "Refunded"];
