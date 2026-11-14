@@ -16,39 +16,38 @@ function AdminLayout() {
     useLogoutOnBack("admin");
 
     const handleLogout = useCallback(() => {
-        // Clear admin authentication
-        localStorage.removeItem("adminToken");
-        localStorage.removeItem("adminRole");
-        localStorage.removeItem("adminLoggedIn");
-        localStorage.removeItem("adminEmail");
+        [
+            "adminToken",
+            "adminRole",
+            "adminLoggedIn",
+            "adminEmail",
+        ].forEach((key) => {
+            localStorage.removeItem(key);
+            sessionStorage.removeItem(key);
+        });
 
-        sessionStorage.removeItem("adminToken");
-        sessionStorage.removeItem("adminRole");
-        sessionStorage.removeItem("adminLoggedIn");
-        sessionStorage.removeItem("adminEmail");
-
-        // Redirect to the common login page
+        setSidebarOpen(false);
         navigate("/login", { replace: true });
     }, [navigate]);
 
     return (
         <div className="admin-layout">
-            {/* Sidebar */}
+
             <AdminSidebar
                 sidebarOpen={sidebarOpen}
                 setSidebarOpen={setSidebarOpen}
             />
 
-            {/* Overlay */}
             {sidebarOpen && (
                 <div
                     className="sidebar-overlay"
                     onClick={() => setSidebarOpen(false)}
-                ></div>
+                    aria-hidden="true"
+                />
             )}
 
-            {/* Main */}
             <div className="admin-main">
+
                 <AdminTopbar
                     sidebarOpen={sidebarOpen}
                     setSidebarOpen={setSidebarOpen}
@@ -58,6 +57,7 @@ function AdminLayout() {
                 <main className="admin-content">
                     <Outlet />
                 </main>
+
             </div>
         </div>
     );
