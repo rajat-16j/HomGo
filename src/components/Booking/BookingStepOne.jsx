@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import BookingStepper from "./BookingStepper";
 import "./BookingStepOne.css";
 
+import API_URL from "../../config/api";
+
 import {
   FaPaintRoller,
   FaHome,
@@ -20,9 +22,6 @@ import {
   FaStickyNote,
   FaArrowRight,
 } from "react-icons/fa";
-
-const API_BASE =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const timeSlots = [
   "09:00 AM - 11:00 AM",
@@ -64,7 +63,7 @@ function BookingStepOne({
 
     const fetchServices = async () => {
       try {
-        const response = await fetch(`${API_BASE}/services`);
+        const response = await fetch(`${API_URL}/services`);
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
@@ -112,7 +111,7 @@ function BookingStepOne({
       setProfileError("");
 
       try {
-        const response = await fetch(`${API_BASE}/users/me`, {
+        const response = await fetch(`${API_URL}/users/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

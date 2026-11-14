@@ -1,7 +1,10 @@
+
 import "./BookingSummary.css";
 import BookingStepper from "./BookingStepper";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+
+import API_URL from "../../config/api";
 
 import {
   FaEdit,
@@ -52,7 +55,7 @@ function BookingSummary({
       // ==========================================
 
       const response = await fetch(
-        "http://localhost:5000/api/bookings",
+        `${API_URL}/bookings`,
         {
           method: "POST",
 
