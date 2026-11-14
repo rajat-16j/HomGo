@@ -38,7 +38,6 @@ const SERVICES = [
 ];
 
 function getAdminToken() {
-  // Support common storage keys used by admin login implementations.
   const keys = ["adminToken", "admin_token", "token"];
 
   for (const key of keys) {
@@ -71,6 +70,7 @@ function getErrorMessage(data, fallback) {
 
 function Enquiries() {
   const [enquiries, setEnquiries] = useState([]);
+
   const [stats, setStats] = useState({
     total: 0,
     pending: 0,
@@ -82,7 +82,9 @@ function Enquiries() {
   const [statusFilter, setStatusFilter] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
   const [sort, setSort] = useState("newest");
+
   const [page, setPage] = useState(1);
+
   const [pagination, setPagination] = useState({
     total: 0,
     pages: 1,
@@ -91,11 +93,16 @@ function Enquiries() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
+  const [detailsLoading, setDetailsLoading] = useState(false);
+  const [detailsError, setDetailsError] = useState("");
+
   const [busyId, setBusyId] = useState("");
 
   const pageSize = 10;
 
+  // FETCH ENQUIRIES
   const fetchEnquiries = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -135,7 +142,9 @@ function Enquiries() {
         );
       }
 
-      setEnquiries(Array.isArray(data.enquiries) ? data.enquiries : []);
+      setEnquiries(
+        Array.isArray(data.enquiries) ? data.enquiries : []
+      );
 
       setStats(
         data.stats || {
@@ -169,6 +178,7 @@ function Enquiries() {
 
   const pageCount = Math.max(1, pagination.pages || 1);
 
+  // STATISTICS
   const displayedStats = useMemo(
     () => [
       {
@@ -199,6 +209,7 @@ function Enquiries() {
     [stats]
   );
 
+  // EXPORT CSV
   const exportCSV = async () => {
     try {
       const token = getAdminToken();
@@ -207,7 +218,6 @@ function Enquiries() {
         throw new Error("Please log in to your admin account.");
       }
 
-      // Fetch all matching records, not just the visible page.
       const params = new URLSearchParams({
         search,
         status: statusFilter,
@@ -238,7 +248,6 @@ function Enquiries() {
         ? [...data.enquiries]
         : [];
 
-      // Fetch subsequent pages when more matching records exist.
       const totalPages = data.pagination?.pages || 1;
 
       for (let currentPage = 2; currentPage <= totalPages; currentPage++) {
@@ -285,7 +294,6 @@ function Enquiries() {
       const escapeCSV = (value) => {
         let text = String(value ?? "");
 
-        // Prevent spreadsheet formula injection.
         if (/^[\s]*[=+\-@]/.test(text)) {
           text = `'${text}`;
         }
@@ -325,6 +333,7 @@ function Enquiries() {
     }
   };
 
+  // UPDATE ENQUIRY STATUS
   const updateStatus = async (enquiry, nextStatus) => {
     if (nextStatus === enquiry.status) return;
 
@@ -360,10 +369,13 @@ function Enquiries() {
       }
 
       setNotice("Enquiry status updated successfully.");
+
       await fetchEnquiries();
 
       if (selectedEnquiry?._id === enquiry._id) {
-        setSelectedEnquiry(data.enquiry || { ...enquiry, status: nextStatus });
+        setSelectedEnquiry(
+          data.enquiry || { ...enquiry, status: nextStatus }
+        );
       }
     } catch (err) {
       setError(err.message || "Unable to update status.");
@@ -372,6 +384,7 @@ function Enquiries() {
     }
   };
 
+  // DELETE ENQUIRY
   const deleteEnquiry = async (enquiry) => {
     const confirmed = window.confirm(
       `Delete the enquiry from ${enquiry.name}? This action cannot be undone.`
@@ -426,13 +439,53 @@ function Enquiries() {
     }
   };
 
+  // FETCH COMPLETE ENQUIRY DETAILS
   const openDetails = async (enquiry) => {
     setSelectedEnquiry(enquiry);
+    setDetailsLoading(true);
+    setDetailsError("");
+
+    try {
+      const token = getAdminToken();
+
+      if (!token) {
+        throw new Error("Please log in to your admin account.");
+      }
+
+      const response = await fetch(
+        `${API_URL}/enquiries/${enquiry._id}`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Unable to fetch enquiry details."
+        );
+      }
+
+      if (!data.enquiry) {
+        throw new Error("Enquiry details not found.");
+      }
+
+      setSelectedEnquiry(data.enquiry);
+    } catch (err) {
+      setDetailsError(
+        err.message || "Unable to load enquiry details."
+      );
+    } finally {
+      setDetailsLoading(false);
+    }
   };
 
+  // CONVERT ENQUIRY
   const convertToBooking = (enquiry) => {
-    // This only marks the enquiry as Converted. It does not create
-    // a booking record because the booking API requires its own fields.
     const confirmed = window.confirm(
       `Mark ${enquiry.name}'s enquiry as Converted? This will not create a booking record.`
     );
@@ -444,7 +497,8 @@ function Enquiries() {
 
   return (
     <div className="enquiries-page">
-      {/* Page header */}
+
+      {/* PAGE HEADER */}
       <div className="page-header">
         <div>
           <h1>Customer Enquiries</h1>
@@ -464,7 +518,7 @@ function Enquiries() {
         </button>
       </div>
 
-      {/* Feedback */}
+      {/* FEEDBACK */}
       {error && (
         <div className="enquiry-message error" role="alert">
           {error}
@@ -477,7 +531,7 @@ function Enquiries() {
         </div>
       )}
 
-      {/* Statistics */}
+      {/* STATISTICS */}
       <div className="enquiry-stats">
         {displayedStats.map((item) => (
           <div className="stat-card" key={item.title}>
@@ -493,7 +547,7 @@ function Enquiries() {
         ))}
       </div>
 
-      {/* Search and filters */}
+      {/* SEARCH AND FILTERS */}
       <div className="enquiry-toolbar">
         <div className="search-box">
           <FaSearch className="search-icon" />
@@ -513,6 +567,7 @@ function Enquiries() {
             aria-label="Filter by status"
           >
             <option value="">All Status</option>
+
             {STATUSES.map((status) => (
               <option key={status} value={status}>
                 {status}
@@ -526,6 +581,7 @@ function Enquiries() {
             aria-label="Filter by service"
           >
             <option value="">All Services</option>
+
             {SERVICES.map((service) => (
               <option key={service} value={service}>
                 {service}
@@ -544,7 +600,7 @@ function Enquiries() {
         </div>
       </div>
 
-      {/* Enquiries table */}
+      {/* ENQUIRIES TABLE */}
       <div className="table-card">
         <div className="table-responsive">
           <table className="enquiry-table">
@@ -565,13 +621,19 @@ function Enquiries() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="9" style={{ textAlign: "center", padding: 28 }}>
+                  <td
+                    colSpan="9"
+                    style={{ textAlign: "center", padding: 28 }}
+                  >
                     Loading enquiries...
                   </td>
                 </tr>
               ) : enquiries.length === 0 ? (
                 <tr>
-                  <td colSpan="9" style={{ textAlign: "center", padding: 28 }}>
+                  <td
+                    colSpan="9"
+                    style={{ textAlign: "center", padding: 28 }}
+                  >
                     No enquiries found.
                   </td>
                 </tr>
@@ -587,25 +649,27 @@ function Enquiries() {
                     <td>
                       <div className="customer-info">
                         <h4>{item.name || "—"}</h4>
-                        <span>{item.email || "No email provided"}</span>
+                        <span>
+                          {item.email || "No email provided"}
+                        </span>
                       </div>
                     </td>
 
                     <td>{item.phone || "—"}</td>
 
-                    {/* The current enquiry schema doesn't collect city. */}
                     <td>—</td>
 
                     <td>{item.service || "—"}</td>
 
-                    {/* The current enquiry schema doesn't collect budget. */}
                     <td>—</td>
 
                     <td>{formatDate(item.createdAt)}</td>
 
                     <td>
                       <select
-                        className={`status-select status ${String(item.status || "Pending")
+                        className={`status-select status ${String(
+                          item.status || "Pending"
+                        )
                           .toLowerCase()
                           .replace(/\s+/g, "-")}`}
                         value={item.status || "Pending"}
@@ -678,12 +742,14 @@ function Enquiries() {
         </div>
       </div>
 
-      {/* Pagination */}
+      {/* PAGINATION */}
       <div className="pagination">
         <button
           type="button"
           disabled={loading || page <= 1}
-          onClick={() => setPage((current) => Math.max(1, current - 1))}
+          onClick={() =>
+            setPage((current) => Math.max(1, current - 1))
+          }
         >
           Previous
         </button>
@@ -692,9 +758,7 @@ function Enquiries() {
           {page}
         </button>
 
-        <span>
-          of {pageCount}
-        </span>
+        <span>of {pageCount}</span>
 
         <button
           type="button"
@@ -707,11 +771,14 @@ function Enquiries() {
         </button>
       </div>
 
-      {/* Enquiry details */}
+      {/* COMPLETE ENQUIRY DETAILS MODAL */}
       {selectedEnquiry && (
         <div
           className="enquiry-modal-backdrop"
-          onClick={() => setSelectedEnquiry(null)}
+          onClick={() => {
+            setSelectedEnquiry(null);
+            setDetailsError("");
+          }}
           role="presentation"
         >
           <section
@@ -722,11 +789,25 @@ function Enquiries() {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="enquiry-modal-header">
-              <h2 id="enquiry-details-heading">Enquiry Details</h2>
+              <div>
+                <h2 id="enquiry-details-heading">
+                  Enquiry Details
+                </h2>
+
+                <span>
+                  ID: ENQ-
+                  {selectedEnquiry._id
+                    ?.slice(-6)
+                    .toUpperCase()}
+                </span>
+              </div>
 
               <button
                 type="button"
-                onClick={() => setSelectedEnquiry(null)}
+                onClick={() => {
+                  setSelectedEnquiry(null);
+                  setDetailsError("");
+                }}
                 aria-label="Close enquiry details"
               >
                 ×
@@ -734,36 +815,74 @@ function Enquiries() {
             </div>
 
             <div className="enquiry-details">
-              <p>
-                <strong>Name:</strong> {selectedEnquiry.name || "—"}
-              </p>
-              <p>
-                <strong>Phone:</strong> {selectedEnquiry.phone || "—"}
-              </p>
-              <p>
-                <strong>Email:</strong> {selectedEnquiry.email || "Not provided"}
-              </p>
-              <p>
-                <strong>Service:</strong> {selectedEnquiry.service || "—"}
-              </p>
-              <p>
-                <strong>Status:</strong> {selectedEnquiry.status || "Pending"}
-              </p>
-              <p>
-                <strong>Submitted:</strong> {formatDate(selectedEnquiry.createdAt)}
-              </p>
-              <div>
-                <strong>Requirement / Message:</strong>
-                <p className="enquiry-requirement">
-                  {selectedEnquiry.requirement || "No additional message provided."}
-                </p>
-              </div>
+              {detailsLoading ? (
+                <p>Loading complete enquiry details...</p>
+              ) : detailsError ? (
+                <div className="enquiry-message error" role="alert">
+                  {detailsError}
+                </div>
+              ) : (
+                <>
+                  <h3>Customer Information</h3>
+
+                  <p>
+                    <strong>Full Name:</strong>{" "}
+                    {selectedEnquiry.name || "—"}
+                  </p>
+
+                  <p>
+                    <strong>Phone Number:</strong>{" "}
+                    {selectedEnquiry.phone || "—"}
+                  </p>
+
+                  <p>
+                    <strong>Email Address:</strong>{" "}
+                    {selectedEnquiry.email || "Not provided"}
+                  </p>
+
+                  <h3>Service Information</h3>
+
+                  <p>
+                    <strong>Requested Service:</strong>{" "}
+                    {selectedEnquiry.service || "—"}
+                  </p>
+
+                  <div>
+                    <strong>Requirement / Message:</strong>
+
+                    <p className="enquiry-requirement">
+                      {selectedEnquiry.requirement?.trim() ||
+                        "No additional requirement provided."}
+                    </p>
+                  </div>
+
+                  <h3>Enquiry Tracking</h3>
+
+                  <p>
+                    <strong>Current Status:</strong>{" "}
+                    {selectedEnquiry.status || "Pending"}
+                  </p>
+
+                  <p>
+                    <strong>Submitted On:</strong>{" "}
+                    {formatDate(selectedEnquiry.createdAt)}
+                  </p>
+
+                  <p>
+                    <strong>Last Updated:</strong>{" "}
+                    {formatDate(selectedEnquiry.updatedAt)}
+                  </p>
+                </>
+              )}
             </div>
 
             <button
               className="inspection-btn"
               type="button"
-              onClick={() => setSelectedEnquiry(null)}
+              onClick={() => {
+                setSelectedEnquiry(null);
+                setDetailsError("");
+              }}
             >
               Close
             </button>

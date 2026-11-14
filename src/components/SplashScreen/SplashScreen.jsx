@@ -16,7 +16,7 @@ function SplashScreen() {
       <div className="paint-drip drip3"></div>
 
       <div className="logo-content">
-        <h1>homGo</h1>
+        <h1>HomGo</h1>
 
         <p>
           <span>Home Services Reimagined</span>
