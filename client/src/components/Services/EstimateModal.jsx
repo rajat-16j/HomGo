@@ -1,450 +1,243 @@
 import { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import "./EstimateModal.css";
 
 function EstimateModal({ service, onClose }) {
-
-  /* ===========================
-      STATES
-  =========================== */
-
   const [area, setArea] = useState("");
+  const [packageType, setPackageType] = useState("economy");
+  const [brand, setBrand] = useState("");
+  const [paint, setPaint] = useState("");
+  const [wallCondition, setWallCondition] = useState("newWall");
 
-  const [packageType, setPackageType] =
-    useState("economy");
-
-  const [brand, setBrand] =
-    useState("");
-
-  const [paint, setPaint] =
-    useState("");
-
-  const [wallCondition, setWallCondition] =
-    useState("newWall");
-
-  /* ===========================
-      DEFAULT BRAND
-  =========================== */
-
+  // Keep the selected service's default brand in sync with its package.
   useEffect(() => {
-
-    const brands = Object.keys(
-      service.packages[packageType].brands
-    );
-
-    if (brands.length > 0) {
-
-      setBrand(brands[0]);
-
-    }
-
+    const brands = Object.keys(service.packages[packageType].brands || {});
+    setBrand(brands[0] || "");
   }, [packageType, service]);
 
-  /* ===========================
-      DEFAULT PAINT
-  =========================== */
-
+  // Keep the selected paint product in sync with the selected brand.
   useEffect(() => {
-
-    if (!brand) return;
-
-    const paints =
-      service.packages[packageType].brands[brand];
-
-    if (paints && paints.length > 0) {
-
-      setPaint(paints[0]);
-
+    if (!brand) {
+      setPaint("");
+      return;
     }
 
+    const paints = service.packages[packageType].brands?.[brand] || [];
+    setPaint(paints[0] || "");
   }, [brand, packageType, service]);
 
-  /* ===========================
-      RATES
-  =========================== */
+  // Lock background page scrolling while the modal is open.
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  const packageRate =
-    service.packages[packageType].rate;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
 
-  const wallRate =
-    service.wallConditionCharges[wallCondition];
+    window.addEventListener("keydown", handleKeyDown);
 
-  /* ===========================
-      CALCULATION
-  =========================== */
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
+  const packageRate = service.packages[packageType].rate;
+  const wallRate = service.wallConditionCharges[wallCondition];
 
   const estimate = useMemo(() => {
-
     const sqft = Number(area);
 
     if (!sqft || sqft <= 0) {
-
       return {
-
         sqft: 0,
-
         packageRate,
-
         paintingCost: 0,
-
         wallPreparation: 0,
-
-        total: 0
-
+        total: 0,
       };
-
     }
 
-    const paintingCost =
-      sqft * packageRate;
-
-    const wallPreparation =
-      sqft * wallRate;
-
-    const total =
-      Math.round(
-        paintingCost +
-        wallPreparation
-      );
+    const paintingCost = sqft * packageRate;
+    const wallPreparation = sqft * wallRate;
+    const total = Math.round(paintingCost + wallPreparation);
 
     return {
-
       sqft,
-
       packageRate,
-
       paintingCost,
-
       wallPreparation,
-
-      total
-
+      total,
     };
+  }, [area, packageRate, wallRate]);
 
-  }, [
-
-    area,
-
-    packageRate,
-
-    wallRate
-
-  ]);
-
-  /* ===========================
-      JSX START
-  =========================== */
-
-  return (
-
-    <div className="estimate-overlay">
-
-      <div className="estimate-modal">
-
-        {/* Header */}
-
+  // IMPORTANT: Portal renders the modal directly under <body>.
+  // This prevents the ServicePage section animation/transform from
+  // changing the fixed modal's positioning on mobile.
+  return createPortal(
+    <div
+      className="estimate-overlay"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="estimate-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="estimate-modal-title"
+      >
         <div className="estimate-header">
-
           <div>
-
-            <h2>{service.name}</h2>
-
-            <p>
-              Instant Cost Calculator
-            </p>
-
+            <h2 id="estimate-modal-title">{service.name}</h2>
+            <p>Instant Cost Calculator</p>
           </div>
 
           <button
-
+            type="button"
             className="close-btn"
-
             onClick={onClose}
-
+            aria-label="Close estimate calculator"
           >
-
             ✕
-
           </button>
-
         </div>
-
-        {/* Form */}
 
         <div className="estimate-body">
-                      {/* ================= AREA ================= */}
-
           <div className="form-group">
-
-            <label>Area (sq.ft)</label>
-
+            <label htmlFor="estimate-area">Area (sq.ft)</label>
             <input
+              id="estimate-area"
               type="number"
-              placeholder="Enter Area"
+              min="1"
+              inputMode="decimal"
+              placeholder="Enter area"
               value={area}
-              onChange={(e) => setArea(e.target.value)}
+              onChange={(event) => setArea(event.target.value)}
             />
-
           </div>
 
-          {/* ================= PACKAGE ================= */}
-
           <div className="form-group">
-
-            <label>Package</label>
-
+            <label htmlFor="estimate-package">Package</label>
             <select
+              id="estimate-package"
               value={packageType}
-              onChange={(e) =>
-                setPackageType(e.target.value)
-              }
+              onChange={(event) => setPackageType(event.target.value)}
             >
-
-              <option value="economy">
-                Economy
-              </option>
-
-              <option value="advanced">
-                Advanced
-              </option>
-
-              <option value="luxury">
-                Luxury
-              </option>
-
-              <option value="ultraLuxury">
-                Ultra Luxury
-              </option>
-
+              <option value="economy">Economy</option>
+              <option value="advanced">Advanced</option>
+              <option value="luxury">Luxury</option>
+              <option value="ultraLuxury">Ultra Luxury</option>
             </select>
-
           </div>
 
-          {/* ================= BRAND ================= */}
-
           <div className="form-group">
-
-            <label>Paint Brand</label>
-
+            <label htmlFor="estimate-brand">Paint Brand</label>
             <select
+              id="estimate-brand"
               value={brand}
-              onChange={(e) =>
-                setBrand(e.target.value)
-              }
+              onChange={(event) => setBrand(event.target.value)}
             >
-
-              {Object.keys(
-                service.packages[packageType].brands
-              ).map((item) => (
-
-                <option
-                  key={item}
-                  value={item}
-                >
-                  {item}
-                </option>
-
+              {Object.keys(service.packages[packageType].brands || {}).map((item) => (
+                <option key={item} value={item}>{item}</option>
               ))}
-
             </select>
-
           </div>
 
-          {/* ================= PAINT ================= */}
-
           <div className="form-group">
-
-            <label>Paint Product</label>
-
+            <label htmlFor="estimate-paint">Paint Product</label>
             <select
+              id="estimate-paint"
               value={paint}
-              onChange={(e) =>
-                setPaint(e.target.value)
-              }
+              onChange={(event) => setPaint(event.target.value)}
             >
-
-              {service.packages[packageType].brands[
-                brand
-              ]?.map((item) => (
-
-                <option
-                  key={item}
-                  value={item}
-                >
-                  {item}
-                </option>
-
+              {(service.packages[packageType].brands?.[brand] || []).map((item) => (
+                <option key={item} value={item}>{item}</option>
               ))}
-
             </select>
-
           </div>
-
-          {/* ================= WALL CONDITION ================= */}
 
           <div className="form-group">
-
-            <label>Wall Condition</label>
-
+            <label htmlFor="estimate-wall-condition">Wall Condition</label>
             <select
+              id="estimate-wall-condition"
               value={wallCondition}
-              onChange={(e) =>
-                setWallCondition(e.target.value)
-              }
+              onChange={(event) => setWallCondition(event.target.value)}
             >
-
-              <option value="newWall">
-                New Wall
-              </option>
-
-              <option value="repainting">
-                Repainting
-              </option>
-
-              <option value="crackedWall">
-                Cracked Wall
-              </option>
-
-              <option value="dampWall">
-                Damp Wall
-              </option>
-
-              <option value="waterDamage">
-                Water Damage
-              </option>
-
+              <option value="newWall">New Wall</option>
+              <option value="repainting">Repainting</option>
+              <option value="crackedWall">Cracked Wall</option>
+              <option value="dampWall">Damp Wall</option>
+              <option value="waterDamage">Water Damage</option>
             </select>
-
           </div>
-
         </div>
 
-        {/* ================= SUMMARY ================= */}
-
         <div className="estimate-summary">
-
-          <h3>
-            Estimate Summary
-          </h3>
+          <h3>Estimate Summary</h3>
 
           <div className="summary-row">
-
             <span>Package</span>
-
             <strong>
-
-              {packageType === "economy"
-                ? "Economy"
-                : packageType === "advanced"
-                ? "Advanced"
-                : packageType === "luxury"
-                ? "Luxury"
-                : "Ultra Luxury"}
-
+              {{
+                economy: "Economy",
+                advanced: "Advanced",
+                luxury: "Luxury",
+                ultraLuxury: "Ultra Luxury",
+              }[packageType]}
             </strong>
-
           </div>
 
           <div className="summary-row">
-
             <span>Paint Brand</span>
-
-            <strong>{brand}</strong>
-
+            <strong>{brand || "—"}</strong>
           </div>
 
           <div className="summary-row">
-
             <span>Paint Product</span>
-
-            <strong>{paint}</strong>
-
+            <strong>{paint || "—"}</strong>
           </div>
 
           <div className="summary-row">
-
             <span>Area</span>
-
-            <strong>
-
-              {estimate.sqft} sq.ft
-
-            </strong>
-
+            <strong>{estimate.sqft.toLocaleString()} sq.ft</strong>
           </div>
 
           <div className="summary-row">
-
             <span>Rate</span>
-
-            <strong>
-
-              ₹{estimate.packageRate}/sq.ft
-
-            </strong>
-
+            <strong>₹{estimate.packageRate}/sq.ft</strong>
           </div>
 
           <div className="summary-row total">
-
             <span>Estimated Price</span>
-
-            <strong>
-
-              ₹{estimate.total.toLocaleString()}
-
-            </strong>
-
+            <strong>₹{estimate.total.toLocaleString("en-IN")}</strong>
           </div>
 
           <div className="service-extra">
-
             <div>
-
               <span>Warranty</span>
-
-              <strong>
-
-                {service.warranty[packageType]}
-
-              </strong>
-
+              <strong>{service.warranty[packageType]}</strong>
             </div>
-
             <div>
-
               <span>Completion</span>
-
-              <strong>
-
-                {service.completionTime[packageType]}
-
-              </strong>
-
+              <strong>{service.completionTime[packageType]}</strong>
             </div>
-
           </div>
 
-          <button className="book-inspection-btn">
-
+          <button type="button" className="book-inspection-btn">
             📅 Book Free Inspection
-
           </button>
 
           <p className="estimate-note">
-
-            *This estimate is approximate.
-            Final pricing may vary after
-            the site inspection.
-
+            *This estimate is approximate. Final pricing may vary after the site inspection.
           </p>
-
         </div>
-              </div>
-
-    </div>
-
+      </div>
+    </div>,
+    document.body
   );
-
 }
 
 export default EstimateModal;
