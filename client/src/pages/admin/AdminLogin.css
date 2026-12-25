@@ -1,0 +1,662 @@
+/*=========================================================
+                    GLOBAL
+=========================================================*/
+
+.admin-login-page{
+
+    min-height:100vh;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    background:#F8FAFC;
+
+}
+
+/*=========================================================
+                    LEFT PANEL
+=========================================================*/
+
+.admin-left{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:70px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        135deg,
+        #450A0A,
+        #7F1D1D,
+        #991B1B
+    );
+
+}
+
+/*=========================================================
+                    OVERLAY
+=========================================================*/
+
+.admin-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at top right,
+        rgba(255,255,255,.08),
+        transparent 45%
+    ),
+
+    radial-gradient(
+        circle at bottom left,
+        rgba(255,255,255,.05),
+        transparent 45%
+    );
+
+}
+
+/*=========================================================
+                    LEFT CONTENT
+=========================================================*/
+
+.admin-left-content{
+
+    position:relative;
+
+    z-index:2;
+
+    color:#FFFFFF;
+
+    max-width:540px;
+
+}
+
+/*=========================================================
+                    ADMIN BADGE
+=========================================================*/
+
+.admin-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.20);
+
+    margin-bottom:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+}
+
+/*=========================================================
+                    HEADING
+=========================================================*/
+
+.admin-left-content h1{
+
+    font-size:68px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+
+    color:#FFFFFF;
+
+}
+
+.admin-left-content h1 span{
+
+    color:#F87171;
+
+}
+
+.admin-left-content h2{
+
+    font-size:40px;
+
+    margin-bottom:22px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+.admin-left-content p{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:#F3F4F6;
+
+    margin-bottom:35px;
+
+}
+/*=========================================================
+                    FEATURES
+=========================================================*/
+
+.admin-features{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:16px;
+
+}
+
+.feature{
+
+    display:flex;
+
+    align-items:center;
+
+    padding:16px 18px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    color:#FFFFFF;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.feature:hover{
+
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,.15);
+
+    border-color:rgba(255,255,255,.30);
+
+}
+
+/*=========================================================
+                    RIGHT PANEL
+=========================================================*/
+
+.admin-right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:60px;
+
+    background:#F8FAFC;
+
+}
+
+/*=========================================================
+                    LOGIN CARD
+=========================================================*/
+
+.admin-card{
+
+    width:100%;
+
+    max-width:470px;
+
+    background:#FFFFFF;
+
+    border-radius:24px;
+
+    padding:45px;
+
+    box-shadow:
+        0 20px 60px rgba(15,23,42,.12);
+
+    border:1px solid #E5E7EB;
+
+}
+
+/*=========================================================
+                    ADMIN ICON
+=========================================================*/
+
+.admin-icon{
+
+    width:80px;
+
+    height:80px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:34px;
+
+    color:#FFFFFF;
+
+    background:linear-gradient(
+        135deg,
+        #DC2626,
+        #EF4444
+    );
+
+    box-shadow:
+        0 12px 30px rgba(220,38,38,.30);
+
+}
+
+/*=========================================================
+                    CARD TITLE
+=========================================================*/
+
+.admin-card h2{
+
+    text-align:center;
+
+    font-size:34px;
+
+    color:#111827;
+
+    margin-bottom:10px;
+
+    font-weight:700;
+
+}
+
+.admin-card>p{
+
+    text-align:center;
+
+    color:#6B7280;
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    margin-bottom:35px;
+
+}
+
+/*=========================================================
+                    FORM
+=========================================================*/
+
+.admin-card form{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+/*=========================================================
+                    INPUT GROUP
+=========================================================*/
+
+.input-group{
+
+    position:relative;
+
+    margin-bottom:20px;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    height:55px;
+
+    padding:0 50px;
+
+    border:1px solid #D1D5DB;
+
+    border-radius:14px;
+
+    background:#FFFFFF;
+
+    color:#111827;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.input-group input::placeholder{
+
+    color:#9CA3AF;
+
+}
+
+.input-group input:focus{
+
+    outline:none;
+
+    border-color:#DC2626;
+
+    box-shadow:
+        0 0 0 4px rgba(220,38,38,.12);
+
+}
+
+/*=========================================================
+                    INPUT ICON
+=========================================================*/
+
+.input-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#9CA3AF;
+
+    font-size:16px;
+
+}
+
+/*=========================================================
+                    EYE BUTTON
+=========================================================*/
+
+.eye-btn{
+
+    position:absolute;
+
+    right:16px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    color:#6B7280;
+
+    font-size:18px;
+
+}
+
+.eye-btn:hover{
+
+    color:#DC2626;
+
+}
+
+/*=========================================================
+                    OPTIONS
+=========================================================*/
+
+.login-options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+    font-size:14px;
+
+}
+
+.login-options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#374151;
+
+}
+
+.login-options a{
+
+    color:#DC2626;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.login-options a:hover{
+
+    text-decoration:underline;
+
+}
+
+/*=========================================================
+                    LOGIN BUTTON
+=========================================================*/
+
+.admin-login-btn{
+
+    width:100%;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #DC2626,
+        #EF4444
+    );
+
+    color:#FFFFFF;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+        0 15px 35px rgba(220,38,38,.25);
+
+}
+
+.admin-login-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 20px 45px rgba(220,38,38,.35);
+
+}
+
+/*=========================================================
+                    DIVIDER
+=========================================================*/
+
+.divider{
+
+    margin:30px 0 22px;
+
+    text-align:center;
+
+}
+
+.divider span{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+/*=========================================================
+                    INFO BOX
+=========================================================*/
+
+.admin-info{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    background:#FEF2F2;
+
+    border:1px solid #FECACA;
+
+    color:#991B1B;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+.admin-info svg{
+
+    margin-top:2px;
+
+    font-size:18px;
+
+}
+
+/*=========================================================
+                    FOOTER
+=========================================================*/
+
+.admin-footer{
+
+    margin-top:28px;
+
+    text-align:center;
+
+    color:#6B7280;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+}
+
+/*=========================================================
+                    RESPONSIVE
+=========================================================*/
+
+@media(max-width:992px){
+
+    .admin-login-page{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .admin-left{
+
+        display:none;
+
+    }
+
+    .admin-right{
+
+        padding:40px 20px;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .admin-card{
+
+        padding:28px 22px;
+
+        border-radius:18px;
+
+    }
+
+    .admin-card h2{
+
+        font-size:28px;
+
+    }
+
+    .admin-card>p{
+
+        font-size:15px;
+
+    }
+
+    .login-options{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:12px;
+
+    }
+
+    .admin-login-btn{
+
+        height:52px;
+
+        font-size:16px;
+
+    }
+
+}
