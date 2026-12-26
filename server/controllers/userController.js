@@ -4,10 +4,7 @@ import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 
 import User from "../models/User.js";
-<<<<<<< HEAD
 import Booking from "../models/Booking.js";
-=======
->>>>>>> origin/main
 
 // ==========================================
 // HELPER: PUBLIC USER DATA
@@ -192,7 +189,6 @@ export const loginUser = async (req, res) => {
             });
         }
 
-<<<<<<< HEAD
         if (user.role !== "customer") {
             return res.status(403).json({
                 success: false,
@@ -200,8 +196,6 @@ export const loginUser = async (req, res) => {
             });
         }
 
-=======
->>>>>>> origin/main
         if (user.status !== "Active") {
             return res.status(403).json({
                 success: false,
@@ -392,10 +386,7 @@ export const updateMyProfile = async (req, res) => {
                     });
                 }
 
-<<<<<<< HEAD
-=======
                 // Allow some room for Base64 encoding overhead.
->>>>>>> origin/main
                 if (profilePhoto.length > 2_800_000) {
                     return res.status(400).json({
                         success: false,
@@ -679,7 +670,6 @@ export const updateMyAddresses = async (req, res) => {
         });
     }
 };
-<<<<<<< HEAD
 
 
 // ==========================================
@@ -784,5 +774,3 @@ export const deleteMyAccount = async (req, res) => {
         });
     }
 };
-=======
->>>>>>> origin/main

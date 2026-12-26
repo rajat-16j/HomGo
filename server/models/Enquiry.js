@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 
 const enquirySchema = new mongoose.Schema(
   {
+    // Customer details
     name: {
       type: String,
       required: [true, "Full name is required."],
@@ -15,14 +16,10 @@ const enquirySchema = new mongoose.Schema(
       type: String,
       required: [true, "Phone number is required."],
       trim: true,
-<<<<<<< HEAD
       match: [
         /^[6-9]\d{9}$/,
         "Enter a valid 10-digit Indian mobile number.",
       ],
-=======
-      match: [/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number."],
->>>>>>> origin/main
     },
 
     email: {
@@ -38,13 +35,15 @@ const enquirySchema = new mongoose.Schema(
       },
     },
 
-<<<<<<< HEAD
     // Homepage enquiry fields
     pincode: {
       type: String,
       trim: true,
       default: "",
-      match: [/^$|^\d{6}$/, "Enter a valid 6-digit pincode."],
+      match: [
+        /^$|^\d{6}$/,
+        "Enter a valid 6-digit pincode.",
+      ],
     },
 
     language: {
@@ -63,11 +62,6 @@ const enquirySchema = new mongoose.Schema(
     service: {
       type: String,
       trim: true,
-=======
-    service: {
-      type: String,
-      required: [true, "Please select your requirement."],
->>>>>>> origin/main
       enum: [
         "Interior Painting",
         "Exterior Painting",
@@ -79,7 +73,6 @@ const enquirySchema = new mongoose.Schema(
       ],
     },
 
-<<<<<<< HEAD
     property: {
       type: String,
       trim: true,
@@ -90,8 +83,7 @@ const enquirySchema = new mongoose.Schema(
       type: Date,
     },
 
-=======
->>>>>>> origin/main
+    // Additional customer requirement
     requirement: {
       type: String,
       trim: true,
@@ -99,6 +91,7 @@ const enquirySchema = new mongoose.Schema(
       maxlength: 3000,
     },
 
+    // Admin enquiry management
     status: {
       type: String,
       enum: [
