@@ -1,0 +1,1432 @@
+/* =========================================================
+   HOMGO — HOW IT WORKS
+   Premium Professional Design
+   ========================================================= */
+
+.how-page {
+  --navy: #111827;
+  --navy-light: #1c2638;
+  --red: #ef2b2d;
+  --red-dark: #d92123;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --text: #111827;
+  --muted: #64748b;
+  --light: #f5f7fb;
+  --white: #ffffff;
+  --border: #e5eaf1;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--text);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.how-hero {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 90px;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(37, 99, 235, 0.20),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(239, 43, 45, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #0d1525 0%,
+      #182235 48%,
+      #3a2935 100%
+    );
+
+  isolation: isolate;
+}
+
+.how-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255,255,255,0.025) 45%,
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+.how-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 20%,
+      rgba(0,0,0,0.25) 100%
+    );
+
+  z-index: -1;
+}
+
+.how-hero-content {
+  position: relative;
+  width: min(1050px, 100%);
+  margin: auto;
+  text-align: center;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   HERO BADGE
+   ========================================================= */
+
+.how-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 18px;
+
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 100px;
+
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+
+  color: #ffb0b0;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+}
+
+.how-hero-badge svg {
+  color: #ffd166;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   HERO TITLE
+   ========================================================= */
+
+.how-hero h1 {
+  margin: 28px auto 0;
+
+  max-width: 900px;
+
+  color: #ffffff;
+
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -3px;
+
+  font-weight: 900;
+}
+
+.how-hero h1 span {
+  display: block;
+
+  margin-top: 8px;
+
+  background: linear-gradient(
+    90deg,
+    #ff4648,
+    #ff6264,
+    #ff8a8b
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+.how-hero p {
+  max-width: 760px;
+
+  margin: 30px auto 0;
+
+  color: rgba(255,255,255,0.74);
+
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
+
+.how-hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 38px;
+}
+
+.how-primary-btn,
+.how-secondary-btn {
+  min-height: 56px;
+
+  padding: 0 25px;
+
+  border-radius: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.how-primary-btn {
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #ef2b2d,
+    #ff484a
+  );
+
+  box-shadow:
+    0 14px 35px rgba(239,43,45,0.30);
+}
+
+.how-primary-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 42px rgba(239,43,45,0.40);
+}
+
+.how-secondary-btn {
+  color: #ffffff;
+
+  border: 1px solid rgba(255,255,255,0.20);
+
+  background: rgba(255,255,255,0.07);
+
+  backdrop-filter: blur(10px);
+}
+
+.how-secondary-btn:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255,255,255,0.13);
+}
+
+
+/* =========================================================
+   HERO TRUST
+   ========================================================= */
+
+.hero-trust {
+  width: min(600px, 100%);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  margin: 60px auto 0;
+
+  padding-top: 26px;
+
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+
+.hero-trust div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  position: relative;
+}
+
+.hero-trust div:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 10px;
+
+  width: 1px;
+  height: 45px;
+
+  background: rgba(255,255,255,0.14);
+}
+
+.hero-trust strong {
+  color: #ffffff;
+
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.hero-trust span {
+  color: rgba(255,255,255,0.55);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SECTION COMMON
+   ========================================================= */
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+
+  color: var(--red);
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+
+.section-label::before {
+  content: "";
+
+  width: 25px;
+  height: 2px;
+
+  margin-right: 10px;
+
+  background: var(--red);
+}
+
+
+/* =========================================================
+   PROCESS INTRO
+   ========================================================= */
+
+.process-intro {
+  max-width: 850px;
+
+  margin: auto;
+
+  padding: 110px 24px 65px;
+
+  text-align: center;
+}
+
+.process-intro .section-label {
+  justify-content: center;
+}
+
+.process-intro h2,
+.why-header h2,
+.journey-text h2 {
+  margin: 18px 0 0;
+
+  color: var(--text);
+
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+  font-weight: 900;
+}
+
+.process-intro h2 span,
+.journey-text h2 span,
+.why-header h2 span {
+  color: var(--red);
+}
+
+.process-intro p {
+  max-width: 680px;
+
+  margin: 22px auto 0;
+
+  color: var(--muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   PROCESS SECTION
+   ========================================================= */
+
+.process-section {
+  position: relative;
+
+  max-width: 1100px;
+
+  margin: auto;
+
+  padding: 50px 24px 120px;
+}
+
+
+/* TIMELINE */
+
+.process-line {
+  position: absolute;
+
+  top: 65px;
+  bottom: 130px;
+
+  left: 50%;
+
+  width: 2px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #d9e0ea 8%,
+      #d9e0ea 92%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   PROCESS STEP
+   ========================================================= */
+
+.process-step {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1fr 80px 1fr;
+
+  align-items: center;
+
+  min-height: 250px;
+
+  margin-bottom: 35px;
+}
+
+.process-step.left .step-content {
+  grid-column: 1;
+
+  text-align: right;
+
+  padding-right: 55px;
+}
+
+.process-step.right .step-content {
+  grid-column: 3;
+
+  text-align: left;
+
+  padding-left: 55px;
+}
+
+.process-step.left .step-number {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.process-step.right .step-number {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+
+/* =========================================================
+   STEP NUMBER
+   ========================================================= */
+
+.step-number {
+  position: relative;
+
+  z-index: 5;
+
+  width: 64px;
+  height: 64px;
+
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 6px solid var(--white);
+
+  border-radius: 50%;
+
+  background: var(--navy);
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 25px rgba(17,24,39,0.16);
+}
+
+
+/* =========================================================
+   STEP ICON
+   ========================================================= */
+
+.step-icon {
+  position: absolute;
+
+  top: 28px;
+
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  color: var(--blue);
+
+  background: #eff5ff;
+
+  font-size: 19px;
+
+  box-shadow:
+    0 8px 25px rgba(37,99,235,0.10);
+}
+
+.process-step.left .step-icon {
+  left: calc(50% - 120px);
+}
+
+.process-step.right .step-icon {
+  right: calc(50% - 120px);
+}
+
+
+/* =========================================================
+   STEP CONTENT
+   ========================================================= */
+
+.step-content {
+  padding: 28px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 35px rgba(15,23,42,0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.step-content:hover {
+  transform: translateY(-5px);
+
+  border-color: #d6e2f5;
+
+  box-shadow:
+    0 18px 45px rgba(15,23,42,0.09);
+}
+
+.step-label {
+  color: var(--red);
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.step-content h3 {
+  margin: 10px 0 10px;
+
+  color: var(--navy);
+
+  font-size: 22px;
+  line-height: 1.25;
+
+  font-weight: 850;
+}
+
+.step-content p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.step-content ul {
+  margin: 18px 0 0;
+  padding: 0;
+
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-content li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #475569;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.process-step.left li {
+  justify-content: flex-end;
+}
+
+.step-content li svg {
+  flex-shrink: 0;
+
+  color: #22a06b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   CUSTOMER JOURNEY
+   ========================================================= */
+
+.journey-section {
+  padding: 110px 24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f5f7fb 0%,
+      #eef3fa 100%
+    );
+}
+
+.journey-content {
+  max-width: 1150px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 0.9fr 1.1fr;
+
+  align-items: center;
+
+  gap: 80px;
+}
+
+.journey-text p {
+  max-width: 550px;
+
+  margin: 24px 0 0;
+
+  color: var(--muted);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.journey-points {
+  margin-top: 30px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 15px;
+}
+
+.journey-points div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--navy);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.journey-points svg {
+  color: #22a06b;
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   JOURNEY CARD
+   ========================================================= */
+
+.journey-card {
+  position: relative;
+
+  padding: 28px;
+
+  border: 1px solid #dfe6f0;
+
+  border-radius: 22px;
+
+  background: rgba(255,255,255,0.92);
+
+  box-shadow:
+    0 25px 60px rgba(15,23,42,0.10);
+
+  overflow: hidden;
+}
+
+.journey-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 4px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--red),
+      var(--blue)
+    );
+}
+
+.journey-card-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid var(--border);
+
+  color: var(--navy);
+
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.journey-status {
+  color: #16a36b;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   JOURNEY PROGRESS
+   ========================================================= */
+
+.journey-progress {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  padding: 45px 5px 30px;
+}
+
+.journey-progress-line {
+  position: absolute;
+
+  top: 63px;
+  left: 11%;
+  right: 11%;
+
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--blue) 0%,
+      var(--blue) 68%,
+      #dce3ed 68%,
+      #dce3ed 100%
+    );
+}
+
+.journey-node {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.journey-node svg {
+  width: 38px;
+  height: 38px;
+
+  padding: 11px;
+
+  border-radius: 50%;
+
+  color: #94a3b8;
+
+  background: #edf1f6;
+
+  border: 4px solid #ffffff;
+}
+
+.journey-node.completed {
+  color: var(--navy);
+}
+
+.journey-node.completed svg {
+  color: #ffffff;
+
+  background: var(--blue);
+
+  box-shadow:
+    0 6px 18px rgba(37,99,235,0.22);
+}
+
+
+/* =========================================================
+   JOURNEY CARD BOTTOM
+   ========================================================= */
+
+.journey-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border);
+}
+
+.journey-card-bottom > svg {
+  width: 40px;
+  height: 40px;
+
+  padding: 11px;
+
+  border-radius: 11px;
+
+  color: var(--red);
+
+  background: #fff0f0;
+}
+
+.journey-card-bottom div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.journey-card-bottom strong {
+  color: var(--navy);
+
+  font-size: 13px;
+}
+
+.journey-card-bottom span {
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   WHY HOMGO
+   ========================================================= */
+
+.why-process {
+  max-width: 1150px;
+
+  margin: auto;
+
+  padding: 115px 24px;
+}
+
+.why-header {
+  max-width: 700px;
+
+  margin: 0 auto 55px;
+
+  text-align: center;
+}
+
+.why-header .section-label {
+  justify-content: center;
+}
+
+.why-header p {
+  margin-top: 20px;
+
+  color: var(--muted);
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   BENEFITS
+   ========================================================= */
+
+.benefits-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 18px;
+}
+
+.benefit-card {
+  padding: 30px 25px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-7px);
+
+  border-color: #d7e2f5;
+
+  box-shadow:
+    0 18px 45px rgba(15,23,42,0.08);
+}
+
+.benefit-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 22px;
+
+  border-radius: 13px;
+
+  color: var(--blue);
+
+  background: #eff5ff;
+
+  font-size: 19px;
+}
+
+.benefit-card h3 {
+  margin: 0 0 10px;
+
+  color: var(--navy);
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.benefit-card p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.how-cta {
+  position: relative;
+
+  margin: 0 24px 80px;
+
+  padding: 85px 25px;
+
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(37,99,235,0.22),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(239,43,45,0.25),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #101827,
+      #1c2638
+    );
+
+  box-shadow:
+    0 25px 60px rgba(15,23,42,0.16);
+}
+
+.how-cta::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  border-radius: inherit;
+
+  pointer-events: none;
+}
+
+.how-cta-content {
+  position: relative;
+
+  max-width: 800px;
+
+  margin: auto;
+
+  text-align: center;
+}
+
+.how-cta-badge {
+  display: inline-block;
+
+  color: #ff9a9c;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.how-cta h2 {
+  margin: 18px 0 0;
+
+  color: #ffffff;
+
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+  font-weight: 900;
+}
+
+.how-cta h2 span {
+  display: block;
+
+  color: #ff4b4d;
+}
+
+.how-cta p {
+  max-width: 580px;
+
+  margin: 22px auto 30px;
+
+  color: rgba(255,255,255,0.65);
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.how-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 54px;
+
+  padding: 0 25px;
+
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background: var(--red);
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow:
+    0 12px 30px rgba(239,43,45,0.30);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.how-cta-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 17px 38px rgba(239,43,45,0.40);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .how-hero {
+    min-height: 680px;
+  }
+
+  .journey-content {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .journey-text {
+    text-align: center;
+  }
+
+  .journey-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .journey-points {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+
+    text-align: left;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .how-hero {
+    min-height: 650px;
+
+    padding:
+      100px 20px
+      70px;
+  }
+
+  .how-hero h1 {
+    font-size: clamp(42px, 11vw, 62px);
+
+    letter-spacing: -2px;
+  }
+
+  .how-hero p {
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+  .how-hero-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .how-primary-btn,
+  .how-secondary-btn {
+    width: min(330px, 100%);
+  }
+
+  .hero-trust {
+    margin-top: 45px;
+  }
+
+  .hero-trust strong {
+    font-size: 20px;
+  }
+
+  .hero-trust span {
+    font-size: 10px;
+  }
+
+
+  /* PROCESS */
+
+  .process-intro {
+    padding:
+      80px 20px
+      40px;
+  }
+
+  .process-intro h2,
+  .why-header h2,
+  .journey-text h2 {
+    font-size: 38px;
+
+    letter-spacing: -1.5px;
+  }
+
+  .process-section {
+    padding:
+      30px 20px
+      80px;
+  }
+
+  .process-line {
+    left: 39px;
+
+    top: 60px;
+    bottom: 110px;
+  }
+
+  .process-step {
+    display: block;
+
+    min-height: auto;
+
+    padding-left: 70px;
+
+    margin-bottom: 30px;
+  }
+
+  .process-step.left .step-content,
+  .process-step.right .step-content {
+    padding: 25px;
+
+    text-align: left;
+  }
+
+  .step-number {
+    position: absolute;
+
+    top: 0;
+    left: 7px;
+
+    width: 52px;
+    height: 52px;
+
+    border-width: 4px;
+
+    margin: 0;
+
+    font-size: 12px;
+  }
+
+  .step-icon {
+    display: none;
+  }
+
+  .process-step.left li {
+    justify-content: flex-start;
+  }
+
+
+  /* JOURNEY */
+
+  .journey-section {
+    padding: 80px 20px;
+  }
+
+  .journey-points {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-card {
+    padding: 20px;
+  }
+
+  .journey-card-top {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  .journey-progress {
+    grid-template-columns: repeat(2, 1fr);
+
+    row-gap: 30px;
+  }
+
+  .journey-progress-line {
+    display: none;
+  }
+
+
+  /* WHY */
+
+  .why-process {
+    padding: 80px 20px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* CTA */
+
+  .how-cta {
+    margin:
+      0 15px
+      50px;
+
+    padding:
+      65px 20px;
+
+    border-radius: 22px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .how-hero {
+    padding:
+      90px 16px
+      60px;
+  }
+
+  .how-hero h1 {
+    font-size: 40px;
+  }
+
+  .how-hero p {
+    font-size: 14px;
+  }
+
+  .how-hero-badge {
+    padding: 8px 13px;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+  }
+
+  .hero-trust strong {
+    font-size: 18px;
+  }
+
+  .process-intro h2,
+  .why-header h2,
+  .journey-text h2 {
+    font-size: 32px;
+  }
+
+  .process-step {
+    padding-left: 60px;
+  }
+
+  .process-line {
+    left: 32px;
+  }
+
+  .step-number {
+    left: 7px;
+
+    width: 46px;
+    height: 46px;
+  }
+
+  .step-content {
+    padding: 20px;
+  }
+
+  .step-content h3 {
+    font-size: 19px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+  }
+
+  .journey-card {
+    padding: 17px;
+  }
+
+  .journey-node span {
+    font-size: 10px;
+  }
+
+  .how-cta h2 {
+    font-size: 34px;
+  }
+
+  .how-cta p {
+    font-size: 14px;
+  }
+
+  
+}

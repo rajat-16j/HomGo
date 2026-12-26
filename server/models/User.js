@@ -36,7 +36,10 @@ const userSchema = new mongoose.Schema(
       maxlength: 100,
     },
 
+<<<<<<< HEAD
     // Phone number is obtained and verified through OTP.
+=======
+>>>>>>> origin/main
     phone: {
       type: String,
       required: true,
@@ -54,6 +57,7 @@ const userSchema = new mongoose.Schema(
       },
     },
 
+<<<<<<< HEAD
     // Email is optional for OTP-based registration.
     email: {
       type: String,
@@ -61,6 +65,14 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: undefined,
       sparse: true,
+=======
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+      trim: true,
+>>>>>>> origin/main
     },
 
     dateOfBirth: {
@@ -80,12 +92,20 @@ const userSchema = new mongoose.Schema(
       default: [],
     },
 
+<<<<<<< HEAD
     // Password is not required for OTP-based authentication.
     password: {
       type: String,
       minlength: 6,
       select: false,
       default: undefined,
+=======
+    password: {
+      type: String,
+      required: true,
+      minlength: 6,
+      select: false,
+>>>>>>> origin/main
     },
 
     role: {
@@ -105,4 +125,8 @@ const userSchema = new mongoose.Schema(
 
 const User = mongoose.model("User", userSchema);
 
+<<<<<<< HEAD
 export default User;
+=======
+export default User;
+>>>>>>> origin/main

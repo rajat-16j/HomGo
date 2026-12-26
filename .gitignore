@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
 # Dependencies
 node_modules/
 **/node_modules/
@@ -23,4 +27,8 @@ npm-debug.log*
 Thumbs.db
 
 # Editor settings
+<<<<<<< HEAD
 .vscode/
+=======
+.vscode/
+>>>>>>> origin/main

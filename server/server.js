@@ -17,7 +17,10 @@ import supportRoutes from "./routes/supportRoutes.js";
 import enquiryRoutes from "./routes/enquiryRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
+<<<<<<< HEAD
 import quotationRoutes from "./routes/quotationRoutes.js";
+=======
+>>>>>>> origin/main
 
 import connectDB from "./config/db.js";
 
@@ -30,13 +33,20 @@ const app = express();
 // ==========================================
 
 const allowedOrigins = [
+<<<<<<< HEAD
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+=======
+>>>>>>> origin/main
   "https://homgo.vercel.app",
 ];
 
 const corsOptions = {
   origin: function (origin, callback) {
+<<<<<<< HEAD
+=======
+    // Allow requests without an Origin header
+>>>>>>> origin/main
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
@@ -60,8 +70,11 @@ const corsOptions = {
     "Authorization",
   ],
 
+<<<<<<< HEAD
   credentials: true,
 
+=======
+>>>>>>> origin/main
   optionsSuccessStatus: 204,
 };
 
@@ -81,6 +94,15 @@ app.use(
 );
 
 // ==========================================
+<<<<<<< HEAD
+=======
+// DATABASE
+// ==========================================
+
+connectDB();
+
+// ==========================================
+>>>>>>> origin/main
 // API ROUTES
 // ==========================================
 
@@ -104,9 +126,12 @@ app.use("/api/reports", reportRoutes);
 
 app.use("/api/enquiries", enquiryRoutes);
 
+<<<<<<< HEAD
 // QUOTATION ROUTES
 app.use("/api/quotations", quotationRoutes);
 
+=======
+>>>>>>> origin/main
 // ==========================================
 // TEST ROUTE
 // ==========================================
@@ -125,20 +150,29 @@ app.get("/", (req, res) => {
 app.use((err, req, res, next) => {
   console.error("Server Error:", err.message);
 
+<<<<<<< HEAD
   res.status(
     err.message.startsWith("CORS blocked") ? 403 : 500
   ).json({
+=======
+  res.status(err.message.startsWith("CORS blocked") ? 403 : 500).json({
+>>>>>>> origin/main
     success: false,
     message: err.message || "Internal server error",
   });
 });
 
 // ==========================================
+<<<<<<< HEAD
 // SERVER STARTUP
+=======
+// SERVER
+>>>>>>> origin/main
 // ==========================================
 
 const PORT = process.env.PORT || 5000;
 
+<<<<<<< HEAD
 const startServer = async () => {
   try {
     await connectDB();
@@ -155,3 +189,8 @@ const startServer = async () => {
 };
 
 startServer();
+=======
+app.listen(PORT, () => {
+  console.log(`HomGo backend running on port ${PORT}`);
+});
+>>>>>>> origin/main

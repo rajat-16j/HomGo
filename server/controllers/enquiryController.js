@@ -11,6 +11,7 @@ const ALLOWED_STATUSES = [
   "Cancelled",
 ];
 
+<<<<<<< HEAD
 
 export const createEnquiry = async (req, res) => {
   try {
@@ -74,10 +75,17 @@ export const createEnquiry = async (req, res) => {
         });
       }
     }
+=======
+// PUBLIC: Submit an enquiry from the website
+export const createEnquiry = async (req, res) => {
+  try {
+    const { name, phone, email, service, requirement } = req.body;
+>>>>>>> origin/main
 
     const enquiry = await Enquiry.create({
       name,
       phone,
+<<<<<<< HEAD
       email: email || "",
       pincode: pincode || "",
       language: language || "",
@@ -86,6 +94,11 @@ export const createEnquiry = async (req, res) => {
       property: property || "",
       date: date || undefined,
       requirement: requirement || "",
+=======
+      email,
+      service,
+      requirement,
+>>>>>>> origin/main
     });
 
     return res.status(201).json({
@@ -93,7 +106,10 @@ export const createEnquiry = async (req, res) => {
       message: "Your enquiry has been submitted successfully.",
       enquiry,
     });
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
   } catch (error) {
     if (error.name === "ValidationError") {
       return res.status(400).json({
@@ -111,8 +127,12 @@ export const createEnquiry = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 
 // ADMIN: Get all enquiries
+=======
+// ADMIN: List enquiries with search, filters and pagination
+>>>>>>> origin/main
 export const getAllEnquiries = async (req, res) => {
   try {
     const {
@@ -125,7 +145,10 @@ export const getAllEnquiries = async (req, res) => {
     } = req.query;
 
     const pageNumber = Math.max(1, parseInt(page, 10) || 1);
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
     const pageSize = Math.min(
       100,
       Math.max(1, parseInt(limit, 10) || 10)
@@ -140,7 +163,10 @@ export const getAllEnquiries = async (req, res) => {
           message: "Invalid enquiry status.",
         });
       }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
       filter.status = status;
     }
 
@@ -161,15 +187,20 @@ export const getAllEnquiries = async (req, res) => {
       filter.$or = [
         { name: regex },
         { phone: regex },
+<<<<<<< HEAD
         { pincode: regex },
         { email: regex },
         { language: regex },
+=======
+        { email: regex },
+>>>>>>> origin/main
         { service: regex },
         { requirement: regex },
       ];
     }
 
     const sortOption =
+<<<<<<< HEAD
       sort === "oldest"
         ? { createdAt: 1 }
         : { createdAt: -1 };
@@ -195,6 +226,28 @@ export const getAllEnquiries = async (req, res) => {
 
         Enquiry.countDocuments(),
       ]);
+=======
+      sort === "oldest" ? { createdAt: 1 } : { createdAt: -1 };
+
+    const [enquiries, total, statusCounts] = await Promise.all([
+      Enquiry.find(filter)
+        .sort(sortOption)
+        .skip((pageNumber - 1) * pageSize)
+        .limit(pageSize)
+        .lean(),
+
+      Enquiry.countDocuments(filter),
+
+      Enquiry.aggregate([
+        {
+          $group: {
+            _id: "$status",
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+    ]);
+>>>>>>> origin/main
 
     const counts = Object.fromEntries(
       statusCounts.map((item) => [item._id, item.count])
@@ -203,16 +256,24 @@ export const getAllEnquiries = async (req, res) => {
     return res.status(200).json({
       success: true,
       enquiries,
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
       pagination: {
         page: pageNumber,
         limit: pageSize,
         total,
         pages: Math.ceil(total / pageSize),
       },
+<<<<<<< HEAD
 
       stats: {
         total: totalEnquiries,
+=======
+      stats: {
+        total: await Enquiry.countDocuments(),
+>>>>>>> origin/main
         pending: counts.Pending || 0,
         contacted: counts.Contacted || 0,
         converted: counts.Converted || 0,
@@ -308,7 +369,11 @@ export const updateEnquiryStatus = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // ADMIN: Delete enquiry
+=======
+// ADMIN: Delete an enquiry
+>>>>>>> origin/main
 export const deleteEnquiry = async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {

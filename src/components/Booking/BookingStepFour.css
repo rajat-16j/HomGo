@@ -1,0 +1,219 @@
+/* ==============================
+   STEP FOUR
+============================== */
+
+.stepFour{
+    min-height:100vh;
+    background:#f8fafc;
+    padding:60px 20px;
+}
+
+.scheduleContainer{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    border:1px solid #e5e7eb;
+}
+
+/* ==============================
+   Heading
+============================== */
+
+.scheduleContainer h1{
+    text-align:center;
+    font-size:34px;
+    color:#111827;
+    margin-bottom:10px;
+}
+
+.scheduleContainer p{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:35px;
+    font-size:16px;
+}
+
+.scheduleContainer h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:35px 0 20px;
+    color:#111827;
+    font-size:22px;
+}
+
+/* ==============================
+   Date Input
+============================== */
+
+.inputGroup{
+    display:flex;
+    flex-direction:column;
+}
+
+.inputGroup label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+    font-weight:600;
+    color:#374151;
+}
+
+.inputGroup input{
+    width:100%;
+    height:55px;
+    padding:0 18px;
+    border:2px solid #e5e7eb;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.inputGroup input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* ==============================
+   Time Slots
+============================== */
+
+.timeGrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.timeCard{
+    background:#fff;
+    border:2px solid #e5e7eb;
+    border-radius:14px;
+    padding:18px;
+    text-align:center;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.timeCard:hover{
+    border-color:#2563eb;
+    transform:translateY(-3px);
+}
+
+.timeCard.active{
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+}
+
+/* ==============================
+   Notes
+============================== */
+
+.notesBox textarea{
+    width:100%;
+    min-height:140px;
+    padding:18px;
+    border:2px solid #e5e7eb;
+    border-radius:12px;
+    resize:none;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+.notesBox textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+.buttonGroup{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    margin-top:40px;
+}
+
+.backBtn,
+.nextBtn{
+
+    flex:1;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.backBtn{
+    background:#f3f4f6;
+    color:#111827;
+}
+
+.backBtn:hover{
+    background:#e5e7eb;
+}
+
+.nextBtn{
+    background:#2563eb;
+    color:#fff;
+}
+
+.nextBtn:hover:not(:disabled){
+    background:#1d4ed8;
+}
+
+.nextBtn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media(max-width:768px){
+
+.scheduleContainer{
+    padding:25px;
+}
+
+.scheduleContainer h1{
+    font-size:28px;
+}
+
+.timeGrid{
+    grid-template-columns:1fr;
+}
+
+.buttonGroup{
+    flex-direction:column;
+}
+
+}
