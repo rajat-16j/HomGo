@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import API_URL from "../config/api";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -18,9 +19,6 @@ import {
 } from "react-icons/fa";
 
 import "./ContactUs.css";
-
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function ContactUs() {
   const [formData, setFormData] = useState({
@@ -90,6 +88,7 @@ function ContactUs() {
       });
     } catch (error) {
       console.error("Enquiry submission error:", error);
+
       setSubmitError(
         error.message || "Something went wrong. Please try again."
       );
