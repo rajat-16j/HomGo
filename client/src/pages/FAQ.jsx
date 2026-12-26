@@ -125,7 +125,6 @@ export default function FAQ() {
       <section className="faq-hero">
         <div className="faq-hero-content">
           <span className="faq-eyebrow">
-            HOMGO HELP CENTRE
           </span>
 
           <h1>
