@@ -48,11 +48,15 @@ export default function OfflineGame() {
       setGameOver(false);
     }
 
-    // ================= JUMP / RESTART =================
+    // ================= JUMP =================
 
     function jump() {
       if (game.over) {
         resetGame();
+
+        game.animationId =
+          requestAnimationFrame(animate);
+
         return;
       }
 
@@ -61,21 +65,6 @@ export default function OfflineGame() {
         game.jumping = true;
       }
     }
-
-    function handleKeyDown(e) {
-      if (
-        e.code === "Space" ||
-        e.code === "ArrowUp"
-      ) {
-        e.preventDefault();
-
-        if (!e.repeat) {
-          jump();
-        }
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
 
     // ================= PAINTER CHARACTER =================
 
@@ -156,7 +145,7 @@ export default function OfflineGame() {
       ctx.restore();
     }
 
-    // ================= OBSTACLES =================
+    // ================= DRAW OBSTACLES =================
 
     function drawObstacle(item) {
       ctx.save();
@@ -226,7 +215,7 @@ export default function OfflineGame() {
       ctx.restore();
     }
 
-    // ================= PAINT EFFECT =================
+    // ================= PAINT SPLASH =================
 
     function createPaintSplash(x, y) {
       for (let i = 0; i < 12; i++) {
@@ -319,13 +308,13 @@ export default function OfflineGame() {
       ctx.fillStyle = "#247BC1";
       ctx.font = "bold 15px Arial";
       ctx.fillText(
-        "PRESS SPACE OR TAP TO RESTART",
+        "PRESS SPACE OR CLICK TO RESTART",
         450,
         185
       );
     }
 
-    // ================= MAIN GAME LOOP =================
+    // ================= GAME LOOP =================
 
     function draw() {
       ctx.clearRect(0, 0, 900, 270);
@@ -334,8 +323,8 @@ export default function OfflineGame() {
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, 900, 270);
 
-      // HomGo watermark
-      ctx.fillStyle = "#0088ff";
+      // HomGo branding
+      ctx.fillStyle = "#ededed";
       ctx.font = "bold 65px Arial";
       ctx.textAlign = "center";
       ctx.fillText("HomGo", 450, 125);
@@ -400,11 +389,11 @@ export default function OfflineGame() {
         game.lastSpawn = game.frame;
       }
 
-      // Move and check obstacles
+      // Move obstacles
       game.obstacles.forEach((item) => {
         item.x -= game.speed;
 
-        // Collision check
+        // Collision detection
         if (
           !item.passed &&
           checkCollision(item, painterTop)
@@ -412,7 +401,7 @@ export default function OfflineGame() {
           endGame();
         }
 
-        // Score after successful crossing
+        // Award points after successful crossing
         if (
           !item.scored &&
           item.x + 36 < painterX - 15
@@ -432,7 +421,7 @@ export default function OfflineGame() {
         drawObstacle(item);
       });
 
-      // Remove obstacles outside canvas
+      // Remove old obstacles
       game.obstacles = game.obstacles.filter(
         item => item.x > -100
       );
@@ -441,12 +430,9 @@ export default function OfflineGame() {
       drawParticles();
 
       // Painter
-      drawPainter(
-        painterX,
-        painterTop
-      );
+      drawPainter(painterX, painterTop);
 
-      // Game over screen
+      // Game over overlay
       if (game.over) {
         drawGameOver();
         return;
@@ -463,7 +449,7 @@ export default function OfflineGame() {
       }
     }
 
-    // ================= ANIMATION LOOP =================
+    // ================= ANIMATION =================
 
     function animate() {
       if (!game.running) return;
@@ -476,22 +462,9 @@ export default function OfflineGame() {
       }
     }
 
-    // ================= START / RESTART LOOP =================
+    // ================= KEYBOARD INPUT =================
 
-    function startGame() {
-      if (game.over) {
-        resetGame();
-      }
-
-      cancelAnimationFrame(game.animationId);
-
-      game.animationId =
-        requestAnimationFrame(animate);
-    }
-
-    // ================= INPUT HANDLER =================
-
-    function handleInput(e) {
+    function handleKeyDown(e) {
       if (
         e.code === "Space" ||
         e.code === "ArrowUp"
@@ -500,25 +473,16 @@ export default function OfflineGame() {
 
         if (e.repeat) return;
 
-        if (game.over) {
-          startGame();
-        } else {
-          jump();
-        }
+        jump();
       }
     }
 
-    window.removeEventListener(
+    window.addEventListener(
       "keydown",
       handleKeyDown
     );
 
-    window.addEventListener(
-      "keydown",
-      handleInput
-    );
-
-    // Initial animation
+    // Start game
     game.animationId =
       requestAnimationFrame(animate);
 
@@ -529,20 +493,17 @@ export default function OfflineGame() {
 
       window.removeEventListener(
         "keydown",
-        handleInput
+        handleKeyDown
       );
     };
 
   }, []);
 
-  // ================= MOBILE TAP =================
+  // ================= CLICK ANYWHERE =================
 
-  const handleTap = () => {
-    const canvas = canvasRef.current;
-
-    if (canvas) {
-      canvas.focus();
-    }
+  const handleScreenClick = (e) => {
+    // Ignore repeated synthetic or secondary pointer events
+    if (e.button !== 0) return;
 
     window.dispatchEvent(
       new KeyboardEvent("keydown", {
@@ -553,7 +514,10 @@ export default function OfflineGame() {
   };
 
   return (
-    <main className="homgo-offline">
+    <main
+      className="homgo-offline"
+      onPointerDown={handleScreenClick}
+    >
 
       <section className="homgo-game-container">
 
@@ -561,13 +525,11 @@ export default function OfflineGame() {
           ref={canvasRef}
           width="900"
           height="270"
-          onPointerDown={handleTap}
-          tabIndex={0}
           aria-label="HomGo painter jumping game"
         />
 
         <p className="homgo-game-controls">
-          SPACE / ↑ / TAP TO JUMP
+          SPACE / ↑ / CLICK ANYWHERE TO JUMP
         </p>
 
       </section>
@@ -586,7 +548,7 @@ export default function OfflineGame() {
 
         {gameOver ? (
           <span className="homgo-game-over">
-            Game Over! Press SPACE or tap to play again.
+            Game Over! Click anywhere or press SPACE to restart.
           </span>
         ) : (
           <span>
