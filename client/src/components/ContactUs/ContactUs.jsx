@@ -391,6 +391,9 @@ function ContactUs() {
                         <option value="Waterproofing">
                           Waterproofing
                         </option>
+                        <option value="Water Coating">
+                          Water Coating
+                        </option>
                       </select>
                       <FaChevronDown />
                     </div>
