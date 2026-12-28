@@ -44,16 +44,10 @@ export default function OfflineGame() {
       });
     }
 
-    // ================= DAY / NIGHT CYCLE =================
+    // ================= DAY / NIGHT =================
 
     function updateTheme() {
-      // 0-399 Day
-      // 400-799 Night
-      // 800-1199 Day
-      // 1200-1599 Night
-
-      game.night =
-        Math.floor(game.score / 400) % 2 === 1;
+      game.night = Math.floor(game.score / 400) % 2 === 1;
     }
 
     // ================= RESET GAME =================
@@ -83,7 +77,6 @@ export default function OfflineGame() {
 
         cancelAnimationFrame(game.animationId);
         game.animationId = requestAnimationFrame(animate);
-
         return;
       }
 
@@ -97,8 +90,6 @@ export default function OfflineGame() {
 
     function drawPainter(x, y) {
       const running = Math.sin(game.frame * 0.25);
-
-      // Painter changes to white during night
       const painterColor = game.night ? "#ffffff" : "#111111";
 
       ctx.save();
@@ -169,7 +160,7 @@ export default function OfflineGame() {
       ctx.lineTo(42, -17);
       ctx.stroke();
 
-      // Brush tip keeps HomGo blue
+      // Blue brush tip
       ctx.fillStyle = "#247BC1";
       ctx.fillRect(39, -21, 8, 8);
 
@@ -208,7 +199,6 @@ export default function OfflineGame() {
         ctx.strokeRect(item.x + 3, GROUND - 27, 28, 23);
 
       } else {
-        // Ladder
         ctx.lineWidth = 4;
 
         ctx.beginPath();
@@ -266,6 +256,7 @@ export default function OfflineGame() {
         ctx.stroke();
 
         ctx.strokeStyle = game.night ? "#101B2B" : "#ffffff";
+
         ctx.beginPath();
         ctx.moveTo(item.x + 7, item.y + 10);
         ctx.lineTo(item.x + 23, item.y + 10);
@@ -285,7 +276,7 @@ export default function OfflineGame() {
         ctx.lineTo(18, 0);
         ctx.stroke();
 
-        // Brush tip
+        // Blue brush tip
         ctx.fillStyle = "#247BC1";
 
         ctx.beginPath();
@@ -324,49 +315,69 @@ export default function OfflineGame() {
       });
 
       game.particles = game.particles.filter(
-        p => p.life > 0
+        (p) => p.life > 0
       );
     }
 
     // ================= COLLISION DETECTION =================
 
     function checkCollision(item, painterTop) {
-      const painterLeft = PAINTER_X - 15;
-      const painterRight = PAINTER_X + 22;
-      const painterBottom = painterTop + 47;
+      let playerLeft = PAINTER_X - 25;
+      let playerRight = PAINTER_X + 48;
 
-      // Flying obstacles are deliberately above
-      // the painter's maximum jump height.
-      if (
-        item.type === "flyingBucket" ||
-        item.type === "flyingBrush"
-      ) {
-        return false;
-      }
+      // Include the head and cap in the collision area.
+      // This is important for flying obstacles.
+      let playerTop = painterTop - 33;
+      let playerBottom = painterTop + 50;
 
-      let obstacleTop;
+      let obstacleLeft = item.x;
       let obstacleRight;
+      let obstacleTop;
+      let obstacleBottom;
 
-      if (item.type === "wall") {
-        obstacleTop = GROUND - 50;
-        obstacleRight = item.x + 36;
+      if (item.type === "flyingBucket") {
+        obstacleRight = item.x + 30;
+        obstacleTop = item.y - 10;
+        obstacleBottom = item.y + 22;
 
-      } else if (item.type === "bucket") {
-        obstacleTop = GROUND - 30;
-        obstacleRight = item.x + 34;
+      } else if (item.type === "flyingBrush") {
+        // Approximate bounds of the rotated brush.
+        obstacleLeft = item.x - 5;
+        obstacleRight = item.x + 48;
+        obstacleTop = item.y - 5;
+        obstacleBottom = item.y + 30;
 
       } else {
-        obstacleTop = GROUND - 65;
-        obstacleRight = item.x + 30;
+        // Ground obstacles
+        playerLeft = PAINTER_X - 15;
+        playerRight = PAINTER_X + 22;
+        playerTop = painterTop;
+        playerBottom = painterTop + 47;
+
+        if (item.type === "wall") {
+          obstacleTop = GROUND - 50;
+          obstacleBottom = GROUND;
+          obstacleRight = item.x + 36;
+
+        } else if (item.type === "bucket") {
+          obstacleTop = GROUND - 30;
+          obstacleBottom = GROUND;
+          obstacleRight = item.x + 34;
+
+        } else {
+          obstacleTop = GROUND - 65;
+          obstacleBottom = GROUND;
+          obstacleRight = item.x + 30;
+        }
       }
 
       const horizontal =
-        painterRight > item.x &&
-        painterLeft < obstacleRight;
+        playerRight > obstacleLeft &&
+        playerLeft < obstacleRight;
 
       const vertical =
-        painterBottom > obstacleTop &&
-        painterTop < GROUND;
+        playerBottom > obstacleTop &&
+        playerTop < obstacleBottom;
 
       return horizontal && vertical;
     }
@@ -440,20 +451,21 @@ export default function OfflineGame() {
         ctx.arc(800, 55, 21, 0, Math.PI * 2);
         ctx.fill();
 
-        // HomGo watermark
+        // Bigger responsive HomGo watermark
         ctx.fillStyle = "#26364B";
-        ctx.font = "bold 65px Arial";
+        ctx.font = "bold 110px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("HomGo", 450, 125);
+        ctx.fillText("HomGo", 450, 145);
 
       } else {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
+        // Bigger responsive HomGo watermark
         ctx.fillStyle = "#ededed";
-        ctx.font = "bold 65px Arial";
+        ctx.font = "bold 110px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("HomGo", 450, 125);
+        ctx.fillText("HomGo", 450, 145);
       }
     }
 
@@ -494,11 +506,7 @@ export default function OfflineGame() {
 
         game.obstacles.push({
           x: WIDTH + 20,
-
-          // High enough to pass above the painter,
-          // even while the painter is jumping.
           y: type === "flyingBucket" ? 20 : 25,
-
           type,
           passed: false,
           scored: false,
@@ -523,10 +531,7 @@ export default function OfflineGame() {
     function draw() {
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
-      // Update theme according to score
       updateTheme();
-
-      // Background
       drawBackground();
 
       // Score
@@ -559,7 +564,6 @@ export default function OfflineGame() {
         25
       );
 
-      // Ground
       drawGround();
 
       // Painter physics
@@ -575,15 +579,13 @@ export default function OfflineGame() {
       const painterTop =
         GROUND - 48 + game.painterY;
 
-      // Spawn intervals get shorter as speed increases
+      // Obstacle spawning
       const spawnInterval = Math.max(
         48,
         105 - (game.speed - 5) * 8
       );
 
-      if (
-        game.frame - game.lastSpawn > spawnInterval
-      ) {
+      if (game.frame - game.lastSpawn > spawnInterval) {
         spawnObstacle();
         game.lastSpawn = game.frame;
       }
@@ -592,7 +594,8 @@ export default function OfflineGame() {
       game.obstacles.forEach((item) => {
         item.x -= game.speed;
 
-        // Ground obstacle collision
+        // Check ALL obstacle collisions,
+        // including flying obstacles while jumping.
         if (
           !item.passed &&
           checkCollision(item, painterTop)
@@ -600,13 +603,13 @@ export default function OfflineGame() {
           endGame();
         }
 
-        // Determine obstacle width
+        // Obstacle width
         const obstacleWidth =
-          item.type === "flyingBrush" ? 35 :
+          item.type === "flyingBrush" ? 48 :
           item.type === "flyingBucket" ? 30 :
           item.type === "bucket" ? 34 : 36;
 
-        // Successfully passed obstacle
+        // Score when passed
         if (
           !item.scored &&
           item.x + obstacleWidth < PAINTER_X - 15
@@ -614,11 +617,10 @@ export default function OfflineGame() {
           item.scored = true;
           item.passed = true;
 
-          // 10 points per obstacle
           game.score += 10;
           setScore(game.score);
 
-          // Speed increases after each obstacle
+          // Increase speed
           game.speed = Math.min(
             game.speed + 0.35,
             13
@@ -643,16 +645,12 @@ export default function OfflineGame() {
 
       // Remove old obstacles
       game.obstacles = game.obstacles.filter(
-        item => item.x > -100
+        (item) => item.x > -100
       );
 
-      // Paint effects
       drawParticles();
-
-      // Painter
       drawPainter(PAINTER_X, painterTop);
 
-      // Game over
       if (game.over) {
         drawGameOver();
         return;
@@ -669,8 +667,7 @@ export default function OfflineGame() {
       draw();
 
       if (!game.over) {
-        game.animationId =
-          requestAnimationFrame(animate);
+        game.animationId = requestAnimationFrame(animate);
       }
     }
 
@@ -689,13 +686,9 @@ export default function OfflineGame() {
       }
     }
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
+    window.addEventListener("keydown", handleKeyDown);
 
-    game.animationId =
-      requestAnimationFrame(animate);
+    game.animationId = requestAnimationFrame(animate);
 
     return () => {
       game.running = false;
@@ -707,7 +700,6 @@ export default function OfflineGame() {
         handleKeyDown
       );
     };
-
   }, []);
 
   // ================= CLICK ANYWHERE =================
@@ -723,8 +715,7 @@ export default function OfflineGame() {
     );
   }
 
-  const isNight =
-    Math.floor(score / 400) % 2 === 1;
+  const isNight = Math.floor(score / 400) % 2 === 1;
 
   return (
     <main
@@ -732,7 +723,6 @@ export default function OfflineGame() {
       onPointerDown={handleScreenClick}
     >
       <section className="homgo-game-container">
-
         <canvas
           ref={canvasRef}
           width="900"
@@ -743,11 +733,9 @@ export default function OfflineGame() {
         <p className="homgo-game-controls">
           SPACE / ↑ / CLICK ANYWHERE TO JUMP
         </p>
-
       </section>
 
       <section className="homgo-offline-message">
-
         <h2>YOU ARE OFFLINE</h2>
 
         <p>
@@ -771,7 +759,6 @@ export default function OfflineGame() {
             Waiting for connection...
           </span>
         )}
-
       </section>
     </main>
   );
