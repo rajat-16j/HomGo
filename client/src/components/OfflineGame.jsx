@@ -7,7 +7,6 @@ export default function OfflineGame() {
 
   const [score, setScore] = useState(0);
   const [gameOver, setGameOver] = useState(false);
-  const [isNight, setIsNight] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -45,6 +44,18 @@ export default function OfflineGame() {
       });
     }
 
+    // ================= DAY / NIGHT CYCLE =================
+
+    function updateTheme() {
+      // 0-399 Day
+      // 400-799 Night
+      // 800-1199 Day
+      // 1200-1599 Night
+
+      game.night =
+        Math.floor(game.score / 400) % 2 === 1;
+    }
+
     // ================= RESET GAME =================
 
     function resetGame() {
@@ -62,7 +73,6 @@ export default function OfflineGame() {
 
       setScore(0);
       setGameOver(false);
-      setIsNight(false);
     }
 
     // ================= JUMP =================
@@ -88,11 +98,14 @@ export default function OfflineGame() {
     function drawPainter(x, y) {
       const running = Math.sin(game.frame * 0.25);
 
+      // Painter changes to white during night
+      const painterColor = game.night ? "#ffffff" : "#111111";
+
       ctx.save();
       ctx.translate(x, y);
 
       // Legs
-      ctx.strokeStyle = "#111";
+      ctx.strokeStyle = painterColor;
       ctx.lineWidth = 5;
       ctx.lineCap = "round";
 
@@ -109,37 +122,37 @@ export default function OfflineGame() {
       ctx.stroke();
 
       // Shoes
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = painterColor;
       ctx.fillRect(-24 + running * 8, 45, 14, 5);
       ctx.fillRect(14 - running * 8, 45, 14, 5);
 
       // Body
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = painterColor;
       ctx.fillRect(-12, -4, 24, 32);
 
       // Overalls
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = game.night ? "#101B2B" : "#ffffff";
       ctx.fillRect(-8, 5, 16, 15);
       ctx.fillRect(-9, -3, 4, 13);
       ctx.fillRect(5, -3, 4, 13);
 
       // Head
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = painterColor;
       ctx.beginPath();
       ctx.arc(0, -17, 11, 0, Math.PI * 2);
       ctx.fill();
 
       // Face
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = game.night ? "#101B2B" : "#ffffff";
       ctx.fillRect(4, -19, 3, 3);
 
       // Cap
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = painterColor;
       ctx.fillRect(-12, -28, 24, 5);
       ctx.fillRect(-7, -33, 15, 6);
 
       // Arm
-      ctx.strokeStyle = "#111";
+      ctx.strokeStyle = painterColor;
       ctx.lineWidth = 5;
 
       ctx.beginPath();
@@ -148,7 +161,7 @@ export default function OfflineGame() {
       ctx.stroke();
 
       // Paintbrush
-      ctx.strokeStyle = "#111";
+      ctx.strokeStyle = painterColor;
       ctx.lineWidth = 3;
 
       ctx.beginPath();
@@ -156,6 +169,7 @@ export default function OfflineGame() {
       ctx.lineTo(42, -17);
       ctx.stroke();
 
+      // Brush tip keeps HomGo blue
       ctx.fillStyle = "#247BC1";
       ctx.fillRect(39, -21, 8, 8);
 
@@ -165,15 +179,19 @@ export default function OfflineGame() {
     // ================= GROUND OBSTACLES =================
 
     function drawGroundObstacle(item) {
+      const color = game.night
+        ? "#ffffff"
+        : item.passed ? "#247BC1" : "#111111";
+
       ctx.save();
 
-      ctx.fillStyle = item.passed ? "#247BC1" : "#111";
-      ctx.strokeStyle = item.passed ? "#247BC1" : "#111";
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
 
       if (item.type === "wall") {
         ctx.fillRect(item.x, GROUND - 50, 36, 50);
 
-        ctx.strokeStyle = "#fff";
+        ctx.strokeStyle = game.night ? "#101B2B" : "#ffffff";
         ctx.lineWidth = 1;
 
         ctx.beginPath();
@@ -184,7 +202,7 @@ export default function OfflineGame() {
       } else if (item.type === "bucket") {
         ctx.fillRect(item.x, GROUND - 30, 34, 30);
 
-        ctx.strokeStyle = "#fff";
+        ctx.strokeStyle = game.night ? "#101B2B" : "#ffffff";
         ctx.lineWidth = 2;
 
         ctx.strokeRect(item.x + 3, GROUND - 27, 28, 23);
@@ -222,19 +240,20 @@ export default function OfflineGame() {
     // ================= FLYING OBSTACLES =================
 
     function drawFlyingObstacle(item) {
-      ctx.save();
+      const color = game.night
+        ? "#ffffff"
+        : item.passed ? "#247BC1" : "#111111";
 
-      const color = item.passed ? "#247BC1" : "#111";
+      ctx.save();
 
       ctx.fillStyle = color;
       ctx.strokeStyle = color;
 
       if (item.type === "flyingBucket") {
         // Flying paint bucket
-        ctx.fillRect(item.x, item.y, 30, 24);
+        ctx.fillRect(item.x, item.y, 30, 22);
 
         ctx.lineWidth = 2;
-        ctx.strokeStyle = item.passed ? "#fff" : "#fff";
 
         ctx.beginPath();
         ctx.arc(
@@ -246,8 +265,11 @@ export default function OfflineGame() {
         );
         ctx.stroke();
 
-        ctx.fillStyle = item.passed ? "#fff" : "#fff";
-        ctx.fillRect(item.x + 9, item.y + 8, 12, 3);
+        ctx.strokeStyle = game.night ? "#101B2B" : "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(item.x + 7, item.y + 10);
+        ctx.lineTo(item.x + 23, item.y + 10);
+        ctx.stroke();
 
       } else {
         // Flying paintbrush
@@ -277,7 +299,7 @@ export default function OfflineGame() {
       ctx.restore();
     }
 
-    // ================= PAINT PARTICLES =================
+    // ================= PAINT SPLASH =================
 
     function createPaintSplash(x, y) {
       for (let i = 0; i < 14; i++) {
@@ -306,51 +328,45 @@ export default function OfflineGame() {
       );
     }
 
-    // ================= COLLISION =================
+    // ================= COLLISION DETECTION =================
 
     function checkCollision(item, painterTop) {
       const painterLeft = PAINTER_X - 15;
       const painterRight = PAINTER_X + 22;
       const painterBottom = painterTop + 47;
 
-      let obstacleLeft = item.x;
-      let obstacleRight;
+      // Flying obstacles are deliberately above
+      // the painter's maximum jump height.
+      if (
+        item.type === "flyingBucket" ||
+        item.type === "flyingBrush"
+      ) {
+        return false;
+      }
+
       let obstacleTop;
-      let obstacleBottom;
+      let obstacleRight;
 
       if (item.type === "wall") {
-        obstacleRight = item.x + 36;
         obstacleTop = GROUND - 50;
-        obstacleBottom = GROUND;
+        obstacleRight = item.x + 36;
 
       } else if (item.type === "bucket") {
-        obstacleRight = item.x + 34;
         obstacleTop = GROUND - 30;
-        obstacleBottom = GROUND;
-
-      } else if (item.type === "ladder") {
-        obstacleRight = item.x + 30;
-        obstacleTop = GROUND - 65;
-        obstacleBottom = GROUND;
-
-      } else if (item.type === "flyingBucket") {
-        obstacleRight = item.x + 30;
-        obstacleTop = item.y;
-        obstacleBottom = item.y + 24;
+        obstacleRight = item.x + 34;
 
       } else {
-        obstacleRight = item.x + 35;
-        obstacleTop = item.y - 5;
-        obstacleBottom = item.y + 25;
+        obstacleTop = GROUND - 65;
+        obstacleRight = item.x + 30;
       }
 
       const horizontal =
-        painterRight > obstacleLeft &&
+        painterRight > item.x &&
         painterLeft < obstacleRight;
 
       const vertical =
         painterBottom > obstacleTop &&
-        painterTop < obstacleBottom;
+        painterTop < GROUND;
 
       return horizontal && vertical;
     }
@@ -365,12 +381,15 @@ export default function OfflineGame() {
     }
 
     function drawGameOver() {
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.fillStyle = game.night
+        ? "rgba(16,27,43,0.88)"
+        : "rgba(255,255,255,0.88)";
+
       ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
       ctx.textAlign = "center";
 
-      ctx.fillStyle = "#111";
+      ctx.fillStyle = game.night ? "#ffffff" : "#111111";
       ctx.font = "bold 34px Arial";
       ctx.fillText("GAME OVER", 450, 105);
 
@@ -390,22 +409,15 @@ export default function OfflineGame() {
       );
     }
 
-    // ================= DAY / NIGHT BACKGROUND =================
+    // ================= BACKGROUND =================
 
     function drawBackground() {
-      game.night = game.score >= 800;
-
-      setIsNight(previous =>
-        previous === game.night ? previous : game.night
-      );
-
       if (game.night) {
-        // Night sky
         ctx.fillStyle = "#101B2B";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
         // Stars
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "#ffffff";
 
         game.stars.forEach((star) => {
           ctx.fillRect(
@@ -417,14 +429,13 @@ export default function OfflineGame() {
         });
 
         // Moon
-        ctx.fillStyle = "#fff";
-
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(790, 65, 23, 0, Math.PI * 2);
         ctx.fill();
 
+        // Moon shadow
         ctx.fillStyle = "#101B2B";
-
         ctx.beginPath();
         ctx.arc(800, 55, 21, 0, Math.PI * 2);
         ctx.fill();
@@ -436,8 +447,7 @@ export default function OfflineGame() {
         ctx.fillText("HomGo", 450, 125);
 
       } else {
-        // Day sky
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
         ctx.fillStyle = "#ededed";
@@ -450,7 +460,7 @@ export default function OfflineGame() {
     // ================= GROUND =================
 
     function drawGround() {
-      ctx.strokeStyle = game.night ? "#fff" : "#111";
+      ctx.strokeStyle = game.night ? "#ffffff" : "#111111";
       ctx.lineWidth = 2;
 
       ctx.beginPath();
@@ -458,7 +468,7 @@ export default function OfflineGame() {
       ctx.lineTo(WIDTH, GROUND);
       ctx.stroke();
 
-      ctx.fillStyle = game.night ? "#fff" : "#111";
+      ctx.fillStyle = game.night ? "#ffffff" : "#111111";
 
       for (let i = 0; i < WIDTH; i += 35) {
         const offset = (game.frame * game.speed) % 35;
@@ -475,7 +485,6 @@ export default function OfflineGame() {
     // ================= SPAWN OBSTACLES =================
 
     function spawnObstacle() {
-      // Ground obstacles are more common
       const isFlying = Math.random() < 0.35;
 
       if (isFlying) {
@@ -485,7 +494,11 @@ export default function OfflineGame() {
 
         game.obstacles.push({
           x: WIDTH + 20,
-          y: type === "flyingBucket" ? 170 : 165,
+
+          // High enough to pass above the painter,
+          // even while the painter is jumping.
+          y: type === "flyingBucket" ? 20 : 25,
+
           type,
           passed: false,
           scored: false,
@@ -496,7 +509,9 @@ export default function OfflineGame() {
 
         game.obstacles.push({
           x: WIDTH + 20,
-          type: types[Math.floor(Math.random() * types.length)],
+          type: types[
+            Math.floor(Math.random() * types.length)
+          ],
           passed: false,
           scored: false,
         });
@@ -508,11 +523,14 @@ export default function OfflineGame() {
     function draw() {
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
-      // Background changes at score 800
+      // Update theme according to score
+      updateTheme();
+
+      // Background
       drawBackground();
 
       // Score
-      ctx.fillStyle = game.night ? "#fff" : "#111";
+      ctx.fillStyle = game.night ? "#ffffff" : "#111111";
       ctx.font = "bold 16px monospace";
       ctx.textAlign = "right";
 
@@ -522,12 +540,23 @@ export default function OfflineGame() {
         25
       );
 
-      // Speed indicator
+      // Speed
       ctx.font = "12px monospace";
+
       ctx.fillText(
         `SPEED: ${game.speed.toFixed(1)}`,
         870,
         45
+      );
+
+      // Day / Night label
+      ctx.textAlign = "left";
+      ctx.font = "bold 12px monospace";
+
+      ctx.fillText(
+        game.night ? "NIGHT" : "DAY",
+        25,
+        25
       );
 
       // Ground
@@ -546,7 +575,7 @@ export default function OfflineGame() {
       const painterTop =
         GROUND - 48 + game.painterY;
 
-      // Spawn interval decreases as speed increases
+      // Spawn intervals get shorter as speed increases
       const spawnInterval = Math.max(
         48,
         105 - (game.speed - 5) * 8
@@ -559,10 +588,11 @@ export default function OfflineGame() {
         game.lastSpawn = game.frame;
       }
 
-      // Move obstacles and detect collisions
+      // Move obstacles
       game.obstacles.forEach((item) => {
         item.x -= game.speed;
 
+        // Ground obstacle collision
         if (
           !item.passed &&
           checkCollision(item, painterTop)
@@ -570,11 +600,13 @@ export default function OfflineGame() {
           endGame();
         }
 
-        // Successfully passed obstacle
+        // Determine obstacle width
         const obstacleWidth =
           item.type === "flyingBrush" ? 35 :
-          item.type === "flyingBucket" ? 30 : 36;
+          item.type === "flyingBucket" ? 30 :
+          item.type === "bucket" ? 34 : 36;
 
+        // Successfully passed obstacle
         if (
           !item.scored &&
           item.x + obstacleWidth < PAINTER_X - 15
@@ -582,11 +614,11 @@ export default function OfflineGame() {
           item.scored = true;
           item.passed = true;
 
-          // Score
+          // 10 points per obstacle
           game.score += 10;
           setScore(game.score);
 
-          // Increase speed after every successful obstacle
+          // Speed increases after each obstacle
           game.speed = Math.min(
             game.speed + 0.35,
             13
@@ -598,7 +630,7 @@ export default function OfflineGame() {
           );
         }
 
-        // Draw correct obstacle
+        // Draw obstacle
         if (
           item.type === "flyingBucket" ||
           item.type === "flyingBrush"
@@ -614,7 +646,7 @@ export default function OfflineGame() {
         item => item.x > -100
       );
 
-      // Particles
+      // Paint effects
       drawParticles();
 
       // Painter
@@ -642,7 +674,7 @@ export default function OfflineGame() {
       }
     }
 
-    // ================= INPUT =================
+    // ================= KEYBOARD =================
 
     function handleKeyDown(e) {
       if (
@@ -662,7 +694,6 @@ export default function OfflineGame() {
       handleKeyDown
     );
 
-    // Start animation
     game.animationId =
       requestAnimationFrame(animate);
 
@@ -691,6 +722,9 @@ export default function OfflineGame() {
       })
     );
   }
+
+  const isNight =
+    Math.floor(score / 400) % 2 === 1;
 
   return (
     <main
@@ -724,11 +758,9 @@ export default function OfflineGame() {
           SCORE: {score}
         </div>
 
-        {isNight && (
-          <span className="homgo-night-label">
-            NIGHT MODE
-          </span>
-        )}
+        <span className="homgo-theme-label">
+          {isNight ? "NIGHT MODE" : "DAY MODE"}
+        </span>
 
         {gameOver ? (
           <span className="homgo-game-over">
