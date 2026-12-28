@@ -17,7 +17,7 @@
 }
 
 .bookingIntro { text-align: center; padding: 4px 0 20px; }
-.bookingEyebrow { color: #007bff; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; }
+.bookingEyebrow { color: #007bff; font-size: 20px; border-radius: 9px; border: 1px solid #000000; padding: 4px 8px; background: #000000; color: #fff; font-weight: 800; letter-spacing: 1.6px; }
 .bookingIntro h1 { margin: 10px 0; color: #17211c; font-size: clamp(27px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.8px; }
 .bookingIntro > p { max-width: 650px; margin: 0 auto; color: #6c7770; font-size: 13px; line-height: 1.7; }
 .ratingBox { display: flex; justify-content: center; align-items: center; gap: 9px; flex-wrap: wrap; margin: 16px 0 0; }
@@ -27,12 +27,12 @@
 .stepper { margin: 0 0 22px; }
 .stepHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .stepHeader h3 { margin: 0; color: #27352c; font-size: 12px; }
-.stepHeader span { color: #416a4c; font-size: 11px; font-weight: 750; }
+.stepHeader span { color: #000000; font-size: 11px; font-weight: 750; }
 .progress { width: 100%; height: 6px; overflow: hidden; border-radius: 20px; background: #e8ece9; }
-.progressFill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #245540, #79a982); transition: width .25s ease; }
+.progressFill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #000000, #79a982); transition: width .25s ease; }
 .stepNames { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .stepNames span { color: #8a938d; font-size: 10px; font-weight: 600; }
-.stepNames .active, .stepNames .completed { color: #245540; font-weight: 800; }
+.stepNames .active, .stepNames .completed { color: #000000; font-weight: 800; }
 
 .bookingSection { padding: 22px 0; border-top: 1px solid #edf0ed; }
 .sectionHeading { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 17px; }
@@ -45,10 +45,10 @@
 .serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .serviceCard { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 66px; padding: 12px; border: 1px solid #e0e7e1; border-radius: 11px; background: #fff; color: #26342a; text-align: left; transition: border-color .18s, background .18s, box-shadow .18s; }
 .serviceCard:hover, .propertyCard:hover, .choiceButton:hover, .timeSlot:hover { border-color: #8cab91; }
-.serviceCard.selected, .propertyCard.selected, .choiceButton.selected, .timeSlot.selected { border-color: #2c6140; background: #eff6ef; box-shadow: 0 0 0 1px rgba(44, 97, 64, .08); }
-.serviceIcon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #edf3ed; color: #28573a; font-size: 16px; }
+.serviceCard.selected, .propertyCard.selected, .choiceButton.selected, .timeSlot.selected { border-color: #000000; background: #eff6ef; box-shadow: 0 0 0 1px rgba(44, 97, 64, .08); }
+.serviceIcon { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: #edf3ed; color: #000000; font-size: 16px; }
 .serviceName { min-width: 0; padding-right: 13px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
-.serviceCheck { position: absolute; top: 9px; right: 9px; color: #2c6140; font-size: 13px; }
+.serviceCheck { position: absolute; top: 9px; right: 9px; color: #000000; font-size: 13px; }
 
 .fieldGroup { min-width: 0; margin-bottom: 15px; }
 .fieldGroup > label { display: flex; align-items: center; gap: 5px; margin-bottom: 7px; color: #344238; font-size: 11px; font-weight: 750; }
@@ -57,8 +57,8 @@
 .propertyGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
 .propertyCard { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 9px 8px; border: 1px solid #e0e7e1; border-radius: 9px; background: #fff; color: #3c4a40; font-size: 11px; font-weight: 650; }
 .propertyCard > span { color: #50745a; font-size: 14px; }
-.propertyCard.selected { color: #245540; }
-.propertyCheck { color: #2c6140; font-size: 11px; }
+.propertyCard.selected { color: #000000; }
+.propertyCheck { color: #000000; font-size: 11px; }
 .formGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
 .choiceRow { display: flex; flex-wrap: wrap; gap: 7px; }
 .choiceButton { min-height: 36px; padding: 8px 12px; border: 1px solid #dfe6df; border-radius: 8px; background: white; color: #536057; font-size: 11px; font-weight: 650; }
@@ -73,16 +73,16 @@
 .plainInput:focus, .fieldGroup textarea:focus { border-color: #7fa287; box-shadow: 0 0 0 3px rgba(60, 112, 73, .08); }
 .timeSlotGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .timeSlot { min-height: 38px; padding: 8px; border: 1px solid #dfe6df; border-radius: 8px; background: #fff; color: #536057; font-size: 10px; font-weight: 650; }
-.timeSlot.selected { color: #245540; }
+.timeSlot.selected { color: #000000; }
 .notesField { position: relative; margin-top: 2px; margin-bottom: 0; }
 .fieldGroup textarea { display: block; width: 100%; min-height: 80px; padding: 11px; border: 1px solid #dfe6df; border-radius: 8px; outline: none; color: #27352c; font-size: 12px; line-height: 1.6; resize: vertical; }
 .notesCount { display: block; margin-top: 4px; color: #8a938d; font-size: 10px; text-align: right; }
 
 .bookingFormFooter { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 20px; border-top: 1px solid #edf0ed; }
 .bookingFormFooter p { display: flex; align-items: center; gap: 8px; margin: 0; color: #5d7462; font-size: 11px; line-height: 1.5; }
-.bookingFormFooter p svg { flex: 0 0 auto; color: #438253; }
-.continueBtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: 0 0 auto; min-height: 43px; padding: 0 18px; border: 0; border-radius: 9px; background: #245540; color: #fff; font-size: 12px; font-weight: 750; transition: background .2s, transform .2s; }
-.continueBtn:hover { background: #193f2e; transform: translateY(-1px); }
+.bookingFormFooter p svg { flex: 0 0 auto; color: #000000; }
+.continueBtn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex: 0 0 auto; min-height: 43px; padding: 0 18px; border: 0; border-radius: 9px; background: #0c39ff; color: #fff; font-size: 12px; font-weight: 750; transition: background .2s, transform .2s; }
+.continueBtn:hover { background: #000000; transform: translateY(-1px); }
 
 @media (max-width: 760px) {
   .stepOne { padding: 14px 10px 28px; }
@@ -112,7 +112,7 @@
   margin-bottom: 20px;
   padding: 10px 16px;
   background: #ffffff;
-  color: #245b43;
+  color: #000000;
   border: 1px solid #dce8df;
   border-radius: 10px;
   font-size: 14px;
@@ -123,7 +123,7 @@
 
 .backHomeBtn:hover {
   background: #edf5ef;
-  border-color: #245b43;
+  border-color: #000000;
 }
 
 .backHomeBtn span {
@@ -132,16 +132,16 @@
 }
 
 .backHomeBtn:focus-visible {
-  outline: 2px solid #245b43;
+  outline: 2px solid #000000;
   outline-offset: 3px;
 }
 /* TRUST-FIRST BOOKING EXPERIENCE */
 .bookingTrustStrip { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:18px auto 2px; }
 .bookingTrustStrip > div { display:flex; align-items:center; gap:7px; padding:9px 12px; border:1px solid #dce8df; border-radius:999px; background:#f7faf8; color:#315a43; font-size:11px; font-weight:650; }
-.bookingTrustStrip svg { color:#39734d; }
+.bookingTrustStrip svg { color:#000000; }
 .bookingSelect { appearance:auto; cursor:pointer; }
 .serviceSelectGroup { max-width:620px; }
 .bookingSelect:disabled { cursor:not-allowed; opacity:.75; }
 .scheduleDisclosure { margin:10px 0 18px; padding:12px 14px; border:1px solid #e1e9e3; border-radius:10px; background:#f7faf8; color:#53685a; font-size:12px; line-height:1.65; }
-.bookingSelect:focus-visible { outline:2px solid #527d61; outline-offset:2px; }
+.bookingSelect:focus-visible { outline:2px solid #000000; outline-offset:2px; }
 @media (max-width:520px) { .bookingTrustStrip { align-items:stretch; flex-direction:column; } .bookingTrustStrip > div { justify-content:flex-start; } }
