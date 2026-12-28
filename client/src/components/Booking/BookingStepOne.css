@@ -17,7 +17,7 @@
 }
 
 .bookingIntro { text-align: center; padding: 4px 0 20px; }
-.bookingEyebrow { color: #007bff; font-size: 20px; border-radius: 9px; border: 1px solid #000000; padding: 4px 8px; background: #000000; color: #fff; font-weight: 800; letter-spacing: 1.6px; }
+.bookingEyebrow { color: #007bff; font-size: 15px; border-radius: 9px; border: 1px solid #000000; padding: 4px 8px; background: #000000; color: #fff; font-weight: 800; letter-spacing: 1.6px; }
 .bookingIntro h1 { margin: 10px 0; color: #17211c; font-size: clamp(27px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.8px; }
 .bookingIntro > p { max-width: 650px; margin: 0 auto; color: #6c7770; font-size: 13px; line-height: 1.7; }
 .ratingBox { display: flex; justify-content: center; align-items: center; gap: 9px; flex-wrap: wrap; margin: 16px 0 0; }
