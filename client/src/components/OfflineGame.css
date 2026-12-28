@@ -8,8 +8,6 @@
   min-height: 100vh;
   min-height: 100dvh;
 
-  background: #ffffff;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -20,15 +18,23 @@
 
   font-family: Arial, sans-serif;
 
-  /* Allow clicking anywhere */
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 
-  /* Remove unwanted focus outline */
   outline: none;
   border: none;
+
+  transition: background 0.5s ease;
+}
+
+.homgo-day {
+  background: #ffffff;
+}
+
+.homgo-night {
+  background: #101b2b;
 }
 
 .homgo-game-container {
@@ -43,7 +49,6 @@
 .homgo-game-container canvas {
   width: 100%;
   height: auto;
-
   display: block;
 
   outline: none !important;
@@ -66,15 +71,17 @@
   letter-spacing: 1px;
 
   color: #777777;
-
   margin: 12px 0;
 
   pointer-events: none;
 }
 
+.homgo-night .homgo-game-controls {
+  color: #aab7c8;
+}
+
 .homgo-offline-message {
   margin-top: 25px;
-
   text-align: center;
   max-width: 500px;
 
@@ -83,28 +90,31 @@
 
 .homgo-offline-message h2 {
   color: #111111;
-
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 3px;
-
   margin-bottom: 12px;
+}
+
+.homgo-night .homgo-offline-message h2 {
+  color: #ffffff;
 }
 
 .homgo-offline-message p {
   color: #555555;
-
   font-size: 14px;
   line-height: 1.6;
 }
 
+.homgo-night .homgo-offline-message p {
+  color: #c5cfdd;
+}
+
 .homgo-offline-message span {
   display: block;
-
   margin-top: 15px;
 
   color: #247BC1;
-
   font-size: 13px;
   font-weight: 600;
 }
@@ -113,10 +123,13 @@
   margin-top: 15px;
 
   color: #111111;
-
   font-family: monospace;
   font-size: 16px;
   font-weight: 700;
+}
+
+.homgo-night .homgo-score-display {
+  color: #ffffff;
 }
 
 .homgo-game-over {
@@ -124,7 +137,13 @@
   font-weight: 700;
 }
 
+.homgo-night-label {
+  color: #247BC1 !important;
+  letter-spacing: 2px;
+}
+
 /* Mobile responsive */
+
 @media (max-width: 600px) {
   .homgo-offline {
     padding: 12px;
