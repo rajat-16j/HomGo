@@ -385,20 +385,11 @@ function ContactUs() {
                         <option value="Exterior Painting">
                           Exterior Painting
                         </option>
-                        <option value="Full Home Painting">
-                          Full Home Painting
-                        </option>
-                        <option value="Room Painting">
-                          Room Painting
-                        </option>
                         <option value="Texture Painting">
                           Texture Painting
                         </option>
                         <option value="Waterproofing">
                           Waterproofing
-                        </option>
-                        <option value="Other">
-                          Other
                         </option>
                       </select>
                       <FaChevronDown />
