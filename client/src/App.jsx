@@ -4,9 +4,11 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
+  useNavigate,
 } from "react-router-dom";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 /* ================= USER PAGES ================= */
 
@@ -58,7 +60,6 @@ import Settings from "./pages/admin/Settings";
 import AdminTickets from "./pages/admin/AdminTickets";
 import Reports from "./pages/admin/Reports";
 
-// NEW: QUOTATIONS PAGE
 import Quotations from "./pages/admin/Quotations";
 
 /* ================= PAINTER ================= */
@@ -66,9 +67,157 @@ import Quotations from "./pages/admin/Quotations";
 import PainterRegister from "./pages/painter/PainterRegister";
 import PainterDashboard from "./pages/painter/PainterDashboard";
 
+
+/* ================= OFFLINE GUARD ================= */
+
+function OfflineGuard() {
+
+  const [isOnline, setIsOnline] = useState(
+    () => navigator.onLine
+  );
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const lastOnlinePath = useRef(
+    location.pathname + location.search + location.hash
+  );
+
+  // Detect internet connection
+  useEffect(() => {
+
+    const handleOnline = () => {
+      setIsOnline(true);
+    };
+
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+
+  }, []);
+
+  // Remember the last page visited while online
+  useEffect(() => {
+
+    const currentPath =
+      location.pathname + location.search + location.hash;
+
+    if (isOnline) {
+
+      lastOnlinePath.current = currentPath;
+
+    } else if (currentPath !== lastOnlinePath.current) {
+
+      // Prevent navigation while offline
+      navigate(lastOnlinePath.current, {
+        replace: true,
+      });
+
+    }
+
+  }, [location, isOnline, navigate]);
+
+  // Offline screen
+  if (!isOnline) {
+
+    return (
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 999999,
+          background: "#FDFBD4",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "20px",
+        }}
+      >
+
+        <div
+          style={{
+            background: "#ffffff",
+            width: "100%",
+            maxWidth: "420px",
+            padding: "35px 25px",
+            borderRadius: "18px",
+            textAlign: "center",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.10)",
+          }}
+        >
+
+          <div
+            style={{
+              fontSize: "55px",
+              marginBottom: "15px",
+            }}
+          >
+            📡
+          </div>
+
+          <h2
+            style={{
+              color: "#222222",
+              marginBottom: "12px",
+            }}
+          >
+            No Internet Connection
+          </h2>
+
+          <p
+            style={{
+              color: "#666666",
+              lineHeight: "1.6",
+            }}
+          >
+            You are currently offline.
+
+            Please check your internet connection
+            to continue using HomGo.
+          </p>
+
+          <div
+            style={{
+              marginTop: "20px",
+              color: "#D97706",
+              fontWeight: "600",
+            }}
+          >
+            Waiting for connection...
+          </div>
+
+          <div
+            style={{
+              marginTop: "15px",
+              fontSize: "13px",
+              color: "#888888",
+            }}
+          >
+            HomGo | Your Home, Our Expertise
+          </div>
+
+        </div>
+
+      </div>
+    );
+  }
+
+  return null;
+}
+
+
 /* ================= ADMIN PROTECTED ROUTE ================= */
 
 function AdminProtectedRoute({ children }) {
+
   const token =
     localStorage.getItem("adminToken") ||
     sessionStorage.getItem("adminToken");
@@ -84,9 +233,11 @@ function AdminProtectedRoute({ children }) {
   return children;
 }
 
+
 /* ================= CUSTOMER PROTECTED ROUTE ================= */
 
 function CustomerProtectedRoute({ children }) {
+
   const localLogin = localStorage.getItem("customerLoggedIn");
   const sessionLogin = sessionStorage.getItem("customerLoggedIn");
 
@@ -105,9 +256,11 @@ function CustomerProtectedRoute({ children }) {
   return children;
 }
 
+
 /* ================= PAINTER PROTECTED ROUTE ================= */
 
 function PainterProtectedRoute({ children }) {
+
   const token =
     localStorage.getItem("painterToken") ||
     sessionStorage.getItem("painterToken");
@@ -123,9 +276,11 @@ function PainterProtectedRoute({ children }) {
   return children;
 }
 
+
 /* ================= CUSTOMER ROUTE WRAPPER ================= */
 
 function CustomerFeature({ children }) {
+
   return (
     <CustomerProtectedRoute>
       <MainLayout>{children}</MainLayout>
@@ -133,17 +288,21 @@ function CustomerFeature({ children }) {
   );
 }
 
+
 /* ================= APP ================= */
 
 function App() {
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
     const timer = setTimeout(() => {
       setLoading(false);
     }, 4500);
 
     return () => clearTimeout(timer);
+
   }, []);
 
   if (loading) {
@@ -151,7 +310,12 @@ function App() {
   }
 
   return (
+
     <BrowserRouter>
+
+      {/* GLOBAL OFFLINE PROTECTION */}
+      <OfflineGuard />
+
       <ScrollToTop />
       <ScrollReveal />
 
@@ -249,7 +413,7 @@ function App() {
           }
         />
 
-        {/* ================= UNIFIED AUTHENTICATION ================= */}
+        {/* ================= AUTHENTICATION ================= */}
 
         <Route path="/login" element={<Login />} />
 
@@ -402,6 +566,7 @@ function App() {
             </AdminProtectedRoute>
           }
         >
+
           <Route index element={<Dashboard />} />
 
           <Route path="dashboard" element={<Dashboard />} />
@@ -412,7 +577,6 @@ function App() {
 
           <Route path="bookings" element={<Bookings />} />
 
-          {/* NEW: QUOTATIONS */}
           <Route path="quotations" element={<Quotations />} />
 
           <Route path="customers" element={<Customers />} />
@@ -430,6 +594,7 @@ function App() {
           <Route path="settings" element={<Settings />} />
 
           <Route path="reports" element={<Reports />} />
+
         </Route>
 
         {/* ================= 404 PAGE ================= */}
@@ -450,6 +615,7 @@ function App() {
         />
 
       </Routes>
+
     </BrowserRouter>
   );
 }

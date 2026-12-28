@@ -1,0 +1,45 @@
+
+.offline-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(253, 251, 212, 0.97);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.offline-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.offline-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.offline-box h2 {
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.offline-box p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.offline-status {
+    display: inline-block;
+    margin-top: 18px;
+    color: #d97706;
+    font-weight: 600;
+}
