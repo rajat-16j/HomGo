@@ -20,6 +20,7 @@ import Register from "./pages/Register";
 import MainLayout from "./components/MainLayout";
 import ScrollToTop from "./components/ScrollToTop";
 import ScrollReveal from "./components/ScrollReveal";
+import OfflineGame from "./components/OfflineGame";
 
 import HowItWorks from "./components/HowItWorks/HowItWorks";
 import Rev from "./components/Rev/Rev";
@@ -59,7 +60,6 @@ import Payments from "./pages/admin/Payments";
 import Settings from "./pages/admin/Settings";
 import AdminTickets from "./pages/admin/AdminTickets";
 import Reports from "./pages/admin/Reports";
-
 import Quotations from "./pages/admin/Quotations";
 
 /* ================= PAINTER ================= */
@@ -125,89 +125,9 @@ function OfflineGuard() {
 
   }, [location, isOnline, navigate]);
 
-  // Offline screen
+  // Show HomGo offline game
   if (!isOnline) {
-
-    return (
-      <div
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 999999,
-          background: "#FDFBD4",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: "20px",
-        }}
-      >
-
-        <div
-          style={{
-            background: "#ffffff",
-            width: "100%",
-            maxWidth: "420px",
-            padding: "35px 25px",
-            borderRadius: "18px",
-            textAlign: "center",
-            boxShadow: "0 10px 40px rgba(0,0,0,0.10)",
-          }}
-        >
-
-          <div
-            style={{
-              fontSize: "55px",
-              marginBottom: "15px",
-            }}
-          >
-            📡
-          </div>
-
-          <h2
-            style={{
-              color: "#222222",
-              marginBottom: "12px",
-            }}
-          >
-            No Internet Connection
-          </h2>
-
-          <p
-            style={{
-              color: "#666666",
-              lineHeight: "1.6",
-            }}
-          >
-            You are currently offline.
-
-            Please check your internet connection
-            to continue using HomGo.
-          </p>
-
-          <div
-            style={{
-              marginTop: "20px",
-              color: "#D97706",
-              fontWeight: "600",
-            }}
-          >
-            Waiting for connection...
-          </div>
-
-          <div
-            style={{
-              marginTop: "15px",
-              fontSize: "13px",
-              color: "#888888",
-            }}
-          >
-            HomGo | Your Home, Our Expertise
-          </div>
-
-        </div>
-
-      </div>
-    );
+    return <OfflineGame />;
   }
 
   return null;
