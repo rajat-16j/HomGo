@@ -775,7 +775,7 @@ if (!/^\d{6}$/.test(otp)) {
             {/* PAINTER LOGIN */}
             <div className="register-link">
               Are you a painter?{" "}
-              <Link to="/painter/login">Painter Login</Link>
+              {/* <Link to="/painter/login">Painter Login</Link> */}
               {" | "}
               <Link to="/painter/register">
                 Register as Painter

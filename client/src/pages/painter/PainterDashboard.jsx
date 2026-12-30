@@ -493,10 +493,6 @@ export default function PainterDashboard() {
         <div>
           <span className="p-eyebrow">PAINTER PORTAL</span>
           <h1>Welcome back, {painterName}</h1>
-          <p>
-            Manage assigned jobs, customer information, locations,
-            and booking receipts.
-          </p>
         </div>
 
         <div className="p-profile">
@@ -519,7 +515,6 @@ export default function PainterDashboard() {
         <div className="p-panel-heading">
           <div>
             <h2>My assigned bookings</h2>
-            <p>Booking references, customer details, and receipts.</p>
           </div>
           <span className="p-count">
             {filteredBookings.length} job{filteredBookings.length === 1 ? "" : "s"}
