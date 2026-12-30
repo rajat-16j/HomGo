@@ -1396,35 +1396,54 @@ export default function OfflineGame() {
 
   const pointerStartRef = useRef(null);
 
+  // Pointer events cover touch, pen and mouse. Capture the pointer so a swipe
+  // still completes even if the finger moves outside the canvas/container.
   function handlePointerDown(e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    pointerStartRef.current = { x: e.clientX, y: e.clientY };
+    e.preventDefault();
+    pointerStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      pointerId: e.pointerId,
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch (_) {
+      // Pointer capture is not available in a few older embedded browsers.
+    }
   }
 
   function handlePointerUp(e) {
+    e.preventDefault();
     const start = pointerStartRef.current;
     pointerStartRef.current = null;
     if (!start) return;
 
     const deltaY = e.clientY - start.y;
     const deltaX = e.clientX - start.x;
+    const verticalSwipe = Math.abs(deltaY) > Math.abs(deltaX) * 1.15;
 
-    if (deltaY > 28 && Math.abs(deltaY) > Math.abs(deltaX)) {
-      window.dispatchEvent(new KeyboardEvent("keydown", {
-        code: "ArrowDown",
-        bubbles: true,
-      }));
-    } else if (deltaY < -28 && Math.abs(deltaY) > Math.abs(deltaX)) {
+    // Swipe up = jump. Swipe down = slide. A short tap = jump/restart.
+    if (verticalSwipe && deltaY <= -24) {
       window.dispatchEvent(new KeyboardEvent("keydown", {
         code: "ArrowUp",
         bubbles: true,
       }));
-    } else if (Math.abs(deltaY) < 12 && Math.abs(deltaX) < 12) {
+    } else if (verticalSwipe && deltaY >= 24) {
+      window.dispatchEvent(new KeyboardEvent("keydown", {
+        code: "ArrowDown",
+        bubbles: true,
+      }));
+    } else if (Math.abs(deltaY) < 14 && Math.abs(deltaX) < 14) {
       window.dispatchEvent(new KeyboardEvent("keydown", {
         code: "Space",
         bubbles: true,
       }));
     }
+  }
+
+  function handlePointerCancel() {
+    pointerStartRef.current = null;
   }
 
   const isNight = (score % 1600) >= 992;
@@ -1436,6 +1455,8 @@ export default function OfflineGame() {
       }`}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
+      style={{ touchAction: "none" }}
     >
       <section className="homgo-game-container">
         <canvas
