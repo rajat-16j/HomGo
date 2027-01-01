@@ -42,7 +42,7 @@ function Footer() {
           <div className="footer-social">
 
             <a
-              href="https://www.instagram.com/homgo.in//"
+              href="https://www.instagram.com/homgo.in/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
