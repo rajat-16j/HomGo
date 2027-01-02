@@ -263,3 +263,27 @@ body,
   margin-top: 16px;
   color: #087df0;
 }
+
+/* ==========================================
+   PREVENT MOBILE INPUT AUTO-ZOOM
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-size: 16px !important;
+  }
+
+}
